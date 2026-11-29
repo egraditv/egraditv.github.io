@@ -1,6 +1,18 @@
 // Généré par actualiser_videos.py — ne pas modifier à la main.
 window.EGRADI_VIDEOS = [
  {
+  "id": "gUGDm3IvZy8",
+  "titre": "45 MINUTE DE PRIERE, Le 28.11.2026 AVEC: L'HOMME DE DIEU APOTRE AUGUSTIN.",
+  "date": "2026-11-28",
+  "description": "WELCOME TO DIVINE GRACE CHURCH – HEADQUARTERS\nLED BY APOSTLE AUGUSTIN MWIMPE MOTO KANDA NA NZAMBE\n\nBienvenue à l’Église Grâce Divine – Direction Générale !\nLa grande famille de l’Église Grâce Divine – Direction Générale, dirigée par L’Apôtre Augustin Mwimpe Moto Kanda na Nzambe, vous ouvre grandement ses portes.\nNous avons la joie de vous inviter à vivre avec nous des moments intenses de prière, d"
+ },
+ {
+  "id": "4QQFOgyGJy0",
+  "titre": "45 MINUTE DE PRIERE, Le 28.11.2026 AVEC: L'HOMME DE DIEU APOTRE AUGUSTIN.",
+  "date": "2026-11-28",
+  "description": "WELCOME TO DIVINE GRACE CHURCH – HEADQUARTERS\nLED BY APOSTLE AUGUSTIN MWIMPE MOTO KANDA NA NZAMBE\n\nBienvenue à l’Église Grâce Divine – Direction Générale !\nLa grande famille de l’Église Grâce Divine – Direction Générale, dirigée par L’Apôtre Augustin Mwimpe Moto Kanda na Nzambe, vous ouvre grandement ses portes.\nNous avons la joie de vous inviter à vivre avec nous des moments intenses de prière, d"
+ },
+ {
   "id": "u664pwFUhHE",
   "titre": "45 MINUTE DE PRIERE, Le 28.11.2026 AVEC: L'HOMME DE DIEU APOTRE AUGUSTIN.",
   "date": "2026-11-28",
@@ -81,14 +93,14 @@ window.EGRADI_VIDEOS = [
  {
   "id": "a75SkY9Gatk",
   "titre": "LE COEUR DE L'HOMME 《 PREDICATION 》 PASTEUR JOAO MASAKI",
-  "date": "2026-11-16",
-  "description": "LE COEUR DE L'HOMME 《 PREDICATION 》 PASTEUR JOAO MASAKI\n#APOTRE AUGUSTIN MWIMPE\n#EGRADI KINSHASA"
+  "date": "2026-11-17",
+  "description": ""
  },
  {
   "id": "tJNsTMUeHgc",
   "titre": "Direct: CULTE DOMINICAL, Le 15.11.2026 AVEC: L'HOMME DE DIEU APOTRE AUGUSTIN MWIMPE.",
-  "date": "2026-11-16",
-  "description": "WELCOME TO DIVINE GRACE CHURCH – HEADQUARTERS\nLED BY APOSTLE AUGUSTIN MWIMPE MOTO KANDA NA NZAMBE\n\nBienvenue à l’Église Grâce Divine – Direction Générale !\nLa grande famille de l’Église Grâce Divine – Direction Générale, dirigée par L’Apôtre Augustin Mwimpe Moto Kanda na Nzambe, vous ouvre grandement ses portes.\nNous avons la joie de vous inviter à vivre avec nous des moments intenses de prière, d"
+  "date": "2026-11-15",
+  "description": ""
  },
  {
   "id": "EjFZRYvr3zQ",
@@ -123,13 +135,13 @@ window.EGRADI_VIDEOS = [
  {
   "id": "OhTb75Ody_Y",
   "titre": "🇨🇩 KINSHASA ACCUEILLE UN HOMME DE DIEU VENU DU BRÉSIL ! 🇧🇷",
-  "date": "2026-11-14",
+  "date": "2026-11-15",
   "description": ""
  },
  {
   "id": "prY-EhOTXyM",
   "titre": "🇨🇩 KINSHASA, IL EST DÉJÀ LÀ ! 🇨🇩Après un long séjour au Brésil 🇧🇷 en mission évangélique,",
-  "date": "2026-11-07",
+  "date": "2026-11-08",
   "description": ""
  },
  {
@@ -586,18 +598,6 @@ window.EGRADI_VIDEOS = [
   "id": "MqljNA8zoz8",
   "titre": "CULTE D'ENSEIGNEMENT Le 08 Septembre 2026. AVEC : L'HOMME DE DIEU APOTRE AUGUSTIN MWIMPE.",
   "date": "2026-09-08",
-  "description": ""
- },
- {
-  "id": "gDlf5pk2W-Q",
-  "titre": "LA RECOMMANDATION DE DIEU DE MWIMPE, THEME: COUPER LES RACINES DIABOLIQUE Le 08 Septembre 2026.",
-  "date": "2026-09-08",
-  "description": ""
- },
- {
-  "id": "rhtAsrvdSJs",
-  "titre": "LA RECOMMANDATION DE DIEU DE MWIMPE, THEME: COUPER LES RACINES DIABOLIQUE Le 07 Septembre 2026.",
-  "date": "2026-09-07",
   "description": ""
  }
 ];
