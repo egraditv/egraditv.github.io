@@ -1,6 +1,12 @@
 // Généré par actualiser_videos.py — ne pas modifier à la main.
 window.EGRADI_VIDEOS = [
  {
+  "id": "q3GbNqpdDIA",
+  "titre": "BIENVENUE À NOTRE CULTE JEUDI MIRACLE  03.11.2026/AVEC LHOMME DIEU APOTRE  AUGUSTIN MWIMPE",
+  "date": "2026-12-03",
+  "description": "WELCOME TO DIVINE GRACE CHURCH – HEADQUARTERS\nLED BY APOSTLE AUGUSTIN MWIMPE MOTO KANDA NA NZAMBE\n\nBienvenue à l’Église Grâce Divine – Direction Générale !\nLa grande famille de l’Église Grâce Divine – Direction Générale, dirigée par L’Apôtre Augustin Mwimpe Moto Kanda na Nzambe, vous ouvre grandement ses portes.\nNous avons la joie de vous inviter à vivre avec nous des moments intenses de prière, d"
+ },
+ {
   "id": "dbgUPK2VeGg",
   "titre": "BIENVENUE À NOTRE CULTE DOMINICAL/ DIMANCHE 29.11.2026/AVEC L'APOTRE AUGUSTIN MWIMPE",
   "date": "2026-11-30",
@@ -87,19 +93,19 @@ window.EGRADI_VIDEOS = [
  {
   "id": "vNC2U7i_Mws",
   "titre": "Direct: DIEU D'APPELLE, Le 18.11.2026 AVEC: L'HOMME DE DIEU APOTRE AUGUSTIN MWIMPE.",
-  "date": "2026-11-19",
-  "description": "WELCOME TO DIVINE GRACE CHURCH – HEADQUARTERS\nLED BY APOSTLE AUGUSTIN MWIMPE MOTO KANDA NA NZAMBE\n\nBienvenue à l’Église Grâce Divine – Direction Générale !\nLa grande famille de l’Église Grâce Divine – Direction Générale, dirigée par L’Apôtre Augustin Mwimpe Moto Kanda na Nzambe, vous ouvre grandement ses portes.\nNous avons la joie de vous inviter à vivre avec nous des moments intenses de prière, d"
+  "date": "2026-11-18",
+  "description": ""
  },
  {
   "id": "Ahzo-eVHkFg",
   "titre": "NE SOIS PAS JUDAS 《 PREDICATION 》APÔTRE AUGUSTIN MWIMPE",
-  "date": "2026-11-18",
+  "date": "2026-11-20",
   "description": ""
  },
  {
   "id": "a75SkY9Gatk",
   "titre": "LE COEUR DE L'HOMME 《 PREDICATION 》 PASTEUR JOAO MASAKI",
-  "date": "2026-11-18",
+  "date": "2026-11-20",
   "description": ""
  },
  {
@@ -141,13 +147,13 @@ window.EGRADI_VIDEOS = [
  {
   "id": "OhTb75Ody_Y",
   "titre": "🇨🇩 KINSHASA ACCUEILLE UN HOMME DE DIEU VENU DU BRÉSIL ! 🇧🇷",
-  "date": "2026-11-11",
+  "date": "2026-11-13",
   "description": ""
  },
  {
   "id": "prY-EhOTXyM",
   "titre": "🇨🇩 KINSHASA, IL EST DÉJÀ LÀ ! 🇨🇩Après un long séjour au Brésil 🇧🇷 en mission évangélique,",
-  "date": "2026-11-11",
+  "date": "2026-11-13",
   "description": ""
  },
  {
@@ -591,12 +597,6 @@ window.EGRADI_VIDEOS = [
  {
   "id": "5MifHOa2QgE",
   "titre": "CULTE D'ENSEIGNEMENT Le 08 Septembre 2026. AVEC : L'HOMME DE DIEU APOTRE AUGUSTIN MWIMPE.",
-  "date": "2026-09-08",
-  "description": ""
- },
- {
-  "id": "3GuSbK1uwRY",
-  "titre": "LA RECOMMANDATION DE DIEU DE MWIMPE, THEME: COUPER LES RACINES DIABOLIQUE Le 08 Septembre 2026.",
   "date": "2026-09-08",
   "description": ""
  }
