@@ -117,13 +117,13 @@ window.EGRADI_VIDEOS = [
  {
   "id": "Ahzo-eVHkFg",
   "titre": "NE SOIS PAS JUDAS 《 PREDICATION 》APÔTRE AUGUSTIN MWIMPE",
-  "date": "2026-11-21",
+  "date": "2026-11-22",
   "description": ""
  },
  {
   "id": "a75SkY9Gatk",
   "titre": "LE COEUR DE L'HOMME 《 PREDICATION 》 PASTEUR JOAO MASAKI",
-  "date": "2026-11-21",
+  "date": "2026-11-22",
   "description": ""
  },
  {
@@ -165,13 +165,13 @@ window.EGRADI_VIDEOS = [
  {
   "id": "OhTb75Ody_Y",
   "titre": "🇨🇩 KINSHASA ACCUEILLE UN HOMME DE DIEU VENU DU BRÉSIL ! 🇧🇷",
-  "date": "2026-11-14",
+  "date": "2026-11-15",
   "description": ""
  },
  {
   "id": "prY-EhOTXyM",
   "titre": "🇨🇩 KINSHASA, IL EST DÉJÀ LÀ ! 🇨🇩Après un long séjour au Brésil 🇧🇷 en mission évangélique,",
-  "date": "2026-11-07",
+  "date": "2026-11-08",
   "description": ""
  },
  {
