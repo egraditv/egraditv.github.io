@@ -9,6 +9,7 @@ Deux sources, sans clé d'API :
      (« il y a 2 sem. ») : on prend la date écrite dans le titre (« Le 06.11.2026 ») quand il y en a une,
      sinon une date approximative.
 Si la source 2 échoue (YouTube change souvent sa page), on garde au moins les 15 vidéos du RSS.
+Les vidéos déjà présentes dans videos.js sont conservées : la liste s'agrandit à chaque passage.
 """
 import datetime as dt
 import json
@@ -25,7 +26,7 @@ NS = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/sche
       "media": "http://search.yahoo.com/mrss/"}
 ENTETES = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/130 Safari/537.36",
            "Accept-Language": "fr-FR,fr;q=0.9", "Cookie": "CONSENT=YES+1"}
-MAX_VIDEOS = 100
+MAX_VIDEOS = 3000
 
 
 def lire(url):
@@ -111,12 +112,13 @@ def main():
     except Exception as e:  # la page YouTube a changé : on garde les anciennes vidéos déjà connues
         print("Liste complète indisponible, anciennes vidéos conservées :", e)
         liste = []
-    if not liste:
-        ancien = (DOSSIER / "videos.js").read_text(encoding="utf-8") if (DOSSIER / "videos.js").exists() else ""
-        if "[" in ancien:
-            liste = json.loads(ancien[ancien.index("["):ancien.rindex("]") + 1])
-    connues = {v["id"] for v in rss}
-    videos = rss + [v for v in liste if v["id"] not in connues]
+    ancien = (DOSSIER / "videos.js").read_text(encoding="utf-8") if (DOSSIER / "videos.js").exists() else ""
+    anciennes = json.loads(ancien[ancien.index("["):ancien.rindex("]") + 1]) if "[" in ancien else []
+    videos, connues = [], set()
+    for v in rss + liste + anciennes:  # récentes d'abord, puis les anciennes déjà connues (jamais perdues)
+        if v["id"] not in connues:
+            connues.add(v["id"])
+            videos.append(v)
     videos = videos[:MAX_VIDEOS]
     if not videos:
         sys.exit("Aucune vidéo trouvée : liste non modifiée.")
