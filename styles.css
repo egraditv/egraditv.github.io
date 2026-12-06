@@ -727,3 +727,125 @@ html, body { overflow-x: clip; } /* sécurité : jamais de défilement horizonta
 [data-theme="clair"] .verset-jour { background: linear-gradient(135deg, #e7ecfb, var(--carte)); }
 [data-theme="clair"] .icone-bouton, [data-theme="clair"] .langue { background: #eef1f8; border-color: rgba(10, 16, 34, .14); color: var(--texte); }
 .ref-biblique { white-space: nowrap; }
+
+/* =====================================================================
+   Finitions « professionnelles » et animations (décembre 2026)
+   Les couleurs et le logo restent ceux de la chaîne : on soigne le relief,
+   les mouvements et la hiérarchie des boutons.
+   ===================================================================== */
+:root { --ease: cubic-bezier(.22, 1, .36, 1); --relief: inset 0 1px 0 rgba(255, 255, 255, .06), 0 14px 34px rgba(0, 0, 0, .28); }
+body { text-rendering: optimizeLegibility; }
+.titre-page { letter-spacing: -.3px; }
+.titre-section { display: flex; align-items: center; gap: 10px; font-size: 19px; letter-spacing: -.1px; }
+.titre-section::before { content: ""; flex: none; width: 4px; height: 18px; border-radius: 2px; background: var(--degrade); }
+
+/* En-tête : bouton « taille du texte » lisible (Aa sur une ligne) */
+.icone-bouton.texte-taille { display: flex; align-items: baseline; justify-content: center; padding-top: 3px; letter-spacing: 0; }
+.icone-bouton { transition: background .2s, transform .25s var(--ease); }
+.icone-bouton:active { transform: scale(.92); }
+
+/* Boutons : rouge principal en relief avec reflet au survol ; actions secondaires plus discrètes */
+.bouton { position: relative; overflow: hidden; isolation: isolate; transition: transform .25s var(--ease), box-shadow .25s var(--ease), background .2s, border-color .2s, filter .2s; }
+.bouton.principal {
+  background: linear-gradient(135deg, #ff2b37, var(--rouge) 48%, #b5000e);
+  box-shadow: 0 8px 22px rgba(227, 6, 19, .3), inset 0 1px 0 rgba(255, 255, 255, .25);
+}
+.bouton.principal::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(100deg, transparent 35%, rgba(255, 255, 255, .32) 50%, transparent 65%);
+  transform: translateX(-120%); transition: transform .8s var(--ease);
+}
+.bouton.principal:hover { transform: translateY(-1px); filter: none; box-shadow: 0 12px 28px rgba(227, 6, 19, .4), inset 0 1px 0 rgba(255, 255, 255, .25); }
+.bouton.principal:hover::after { transform: translateX(120%); }
+.bouton:active, .bouton.principal:active { transform: scale(.97); }
+.notif-zone #notif-activer {
+  width: 100%; background: rgba(227, 6, 19, .1); border-color: rgba(227, 6, 19, .5); color: var(--texte); box-shadow: none;
+}
+.notif-zone #notif-activer:hover { background: rgba(227, 6, 19, .18); }
+#installer-iphone { background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .22); color: var(--texte); box-shadow: none; }
+
+/* Cartes : léger relief, image qui s'avance au survol, voile sous les étiquettes */
+.prochain, .verset-jour, .bloc-lecture, .apotre, .bloc-appli, .tuile, .bandeau-offrande { box-shadow: var(--relief); }
+.video {
+  background: linear-gradient(180deg, var(--carte-2), var(--carte));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05);
+  transition: transform .4s var(--ease), box-shadow .4s var(--ease), border-color .4s;
+}
+.video:hover, .video:focus-visible { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(0, 0, 0, .4); }
+.miniature { overflow: hidden; }
+.miniature img { transition: transform .7s var(--ease); }
+.video:hover .miniature img, .video:focus-visible .miniature img { transform: scale(1.06); }
+.miniature::before { content: ""; position: absolute; inset: auto 0 0; height: 45%; background: linear-gradient(transparent, rgba(5, 8, 18, .55)); pointer-events: none; }
+.video-titre { font-weight: 700; font-size: 15px; letter-spacing: -.1px; }
+
+/* Carrousel des derniers cultes (on fait glisser avec le doigt) */
+.carrousel {
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(240px, 78%); gap: 14px;
+  overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding: 0 16px;
+  margin: 0 -16px; padding: 6px 16px 20px; scrollbar-width: none;
+}
+.carrousel::-webkit-scrollbar { display: none; }
+.carrousel > * { scroll-snap-align: start; }
+.carrousel .vide { grid-column: auto; }
+@media (min-width: 700px) { .carrousel { grid-auto-columns: 290px; } }
+.titre-ligne .titre-section { margin-bottom: 8px; }
+.voir-tout { transition: color .2s, letter-spacing .3s var(--ease); }
+.voir-tout:hover { letter-spacing: .4px; }
+
+/* Accueil : arrivée en cascade, photo qui respire, logo qui flotte, reflet sur le titre */
+.hero-fond { animation: hero-zoom 26s ease-in-out infinite alternate; }
+.hero-contenu > * { animation: monte .9s var(--ease) both; }
+.hero-contenu > :nth-child(2) { animation-delay: .08s; }
+.hero-contenu > :nth-child(3) { animation-delay: .16s; }
+.hero-contenu > :nth-child(4) { animation-delay: .24s; }
+.hero-logo { animation: monte .9s var(--ease) both, flotte 6s ease-in-out 1s infinite; }
+.hero h1 span {
+  background: linear-gradient(90deg, #fff 0%, #ffd6d6 35%, #fff 50%, #ffd6d6 65%, #fff 100%);
+  background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; animation: reflet-texte 8s linear infinite;
+}
+.prochain::before { background-size: 100% 300%; animation: degrade-vertical 5s ease-in-out infinite alternate; }
+.tuile { transition: transform .35s var(--ease), border-color .25s, box-shadow .35s var(--ease); }
+.tuile:hover { transform: translateY(-3px); }
+.tuile:hover .tuile-icone { animation: rebond .6s var(--ease); }
+@keyframes hero-zoom { from { transform: scale(1.15); } to { transform: scale(1.28) translate(-2%, -2%); } }
+@keyframes monte { from { opacity: 0; transform: translateY(16px); } }
+@keyframes flotte { 50% { transform: translateY(-6px); } }
+@keyframes reflet-texte { to { background-position: -250% 0; } }
+@keyframes degrade-vertical { to { background-position: 0 100%; } }
+@keyframes rebond { 40% { transform: translateY(-5px) scale(1.12); } }
+
+/* Changement de page plus fluide */
+.vue { animation: apparait .5s var(--ease); }
+@keyframes apparait { from { opacity: 0; transform: translateY(10px); } }
+
+/* Barre du bas : l'icône active fait un petit saut, le trait se dessine */
+.barre-nav a { transition: color .25s; }
+.barre-nav a.active svg { animation: saut .5s var(--ease); }
+.barre-nav a.active::before { animation: trait .45s var(--ease); }
+@keyframes saut { 40% { transform: translateY(-3px) scale(1.18); } }
+@keyframes trait { from { width: 0; opacity: 0; } }
+
+/* Apparition au défilement (animations.js ajoute la classe « anime ») */
+html.anime [data-anime]:not(.vu) { opacity: 0; }
+html.anime [data-anime].vu { animation: revele .75s var(--ease) var(--retard, 0ms) backwards; }
+@keyframes revele { from { opacity: 0; transform: translateY(22px) scale(.985); } }
+
+/* Thème clair */
+[data-theme="clair"] .bouton.principal { background: linear-gradient(135deg, #ff2b37, var(--rouge) 48%, #b5000e); }
+[data-theme="clair"] .notif-zone #notif-activer { background: rgba(227, 6, 19, .07); }
+[data-theme="clair"] #installer-iphone { background: rgba(10, 16, 34, .04); border-color: rgba(10, 16, 34, .18); }
+[data-theme="clair"] .prochain, [data-theme="clair"] .verset-jour, [data-theme="clair"] .bloc-lecture, [data-theme="clair"] .apotre,
+[data-theme="clair"] .bloc-appli, [data-theme="clair"] .tuile, [data-theme="clair"] .bandeau-offrande { box-shadow: 0 6px 20px rgba(10, 16, 34, .07); }
+/* le haut de l'accueil reste sombre (photo floutée) : textes en blanc */
+[data-theme="clair"] .hero h1, [data-theme="clair"] .hero .actions .bouton:not(.principal):not(.whatsapp) { color: #fff; }
+[data-theme="clair"] .hero .actions .bouton:not(.principal):not(.whatsapp) { border-color: rgba(255, 255, 255, .35); background: rgba(255, 255, 255, .08); }
+[data-theme="clair"] .video { background: var(--carte); box-shadow: 0 4px 14px rgba(10, 16, 34, .06); }
+[data-theme="clair"] .video:hover { box-shadow: 0 16px 34px rgba(10, 16, 34, .14); }
+
+/* Moins d'animations si le téléphone le demande */
+@media (prefers-reduced-motion: reduce) {
+  .hero-fond, .hero-contenu > *, .hero-logo, .hero h1 span, .prochain::before, .vue,
+  .barre-nav a.active svg, .barre-nav a.active::before, .tuile:hover .tuile-icone { animation: none; }
+  .bouton.principal::after { display: none; }
+  .video:hover .miniature img { transform: none; }
+}

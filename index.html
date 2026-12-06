@@ -114,6 +114,18 @@
 
       <div id="prochain" class="prochain"></div>
 
+      <div id="bloc-continuer" hidden>
+        <h2 class="titre-section" data-i18n="continuer_titre">▶ Continuer à regarder</h2>
+        <div id="continuer" class="carrousel"></div>
+      </div>
+
+      <div class="titre-ligne">
+        <h2 class="titre-section" data-i18n="derniers">Derniers cultes et directs</h2>
+        <a href="#videos" class="voir-tout" data-i18n="tout_voir">Tout voir →</a>
+      </div>
+      <div id="dernieres" class="carrousel" tabindex="0"></div>
+
+
       <!-- Notifications (apparaît seulement quand OneSignal est configuré dans config.js) -->
       <div id="notif-zone" class="notif-zone" hidden>
         <button type="button" id="notif-activer" class="bouton principal" data-i18n="notif_btn">🔔 Recevoir une notification à chaque culte</button>
@@ -161,6 +173,17 @@
         <span class="bo-logos"><img src="offrandes/logo-mpesa.png" alt="M-Pesa"><img src="offrandes/logo-airtel.png" alt="Airtel Money"><img src="offrandes/logo-banque.png" alt="UBA"><img src="offrandes/logo-paypal.svg" alt="PayPal"></span>
       </a>
 
+
+      <div class="apotre">
+        <img id="avatar" alt="Apôtre Augustin Mwimpe" width="96" height="96">
+        <div>
+          <p class="sur-titre" data-i18n="pasteur">Pasteur principal</p>
+          <h2 id="dirigeant-accueil"></h2>
+          <p id="bienvenue-accueil"></p>
+          <a href="#eglise" class="voir-tout" data-i18n="decouvrir">Découvrir l'église →</a>
+        </div>
+      </div>
+
       <!-- Installer l'application : bouton APK sur Android / ordinateur, astuce Safari sur iPhone -->
       <div id="bloc-appli" class="bloc-appli" hidden>
         <img src="logo-badge.png" alt="" width="56" height="56">
@@ -181,27 +204,6 @@
         <p class="note" data-i18n="presentation_note">5 min · Comment installer et utiliser EGRADI TV · environ 16 Mo</p>
         <div class="actions"><a class="bouton" href="presentation/Notice-EGRADI-TV.pdf" target="_blank" rel="noopener" data-i18n="notice_btn">📄 Lire la notice d'utilisation (PDF, 2,6 Mo)</a></div>
       </section>
-
-      <div id="bloc-continuer" hidden>
-        <h2 class="titre-section" data-i18n="continuer_titre">▶ Continuer à regarder</h2>
-        <div id="continuer" class="grille"></div>
-      </div>
-
-      <div class="titre-ligne">
-        <h2 class="titre-section" data-i18n="derniers">Derniers cultes et directs</h2>
-        <a href="#videos" class="voir-tout" data-i18n="tout_voir">Tout voir →</a>
-      </div>
-      <div id="dernieres" class="grille"></div>
-
-      <div class="apotre">
-        <img id="avatar" alt="Apôtre Augustin Mwimpe" width="96" height="96">
-        <div>
-          <p class="sur-titre" data-i18n="pasteur">Pasteur principal</p>
-          <h2 id="dirigeant-accueil"></h2>
-          <p id="bienvenue-accueil"></p>
-          <a href="#eglise" class="voir-tout" data-i18n="decouvrir">Découvrir l'église →</a>
-        </div>
-      </div>
     </section>
 
     <!-- DIRECT -->
@@ -463,5 +465,6 @@
   <script src="app.js"></script>
   <script src="plus.js"></script>
   <script src="nouveautes.js"></script>
+  <script src="animations.js"></script>
 </body>
 </html>

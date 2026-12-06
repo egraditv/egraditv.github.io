@@ -29,7 +29,40 @@
   const correspond = (titre, mot) => !mot || new RegExp(mot, "i").test(titre);
   const dateFr = (iso) =>
     new Date(iso + "T12:00:00").toLocaleDateString(window.EGRADI_LOCALE || "fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
-  const titrePropre = (t) => t.replace(/^Direct\s*:\s*/i, "");
+  // Titre lisible pour l'affichage : enlève « Bienvenue à notre… », « avec l'homme de Dieu… » et la date (affichée à part),
+  // et remet en minuscules accentuées les titres écrits tout en majuscules. Le titre YouTube complet reste utilisé pour la recherche.
+  const MOTS_TITRE = { prophetique: "prophétique", prophetiques: "prophétiques", priere: "prière", prieres: "prières", guerison: "guérison",
+    ecole: "école", grace: "grâce", predication: "prédication", predications: "prédications", coeur: "cœur", eternel: "Éternel", "éternel": "Éternel",
+    benediction: "bénédiction", special: "spécial", speciale: "spéciale", delivrance: "délivrance", celebration: "célébration", theme: "thème",
+    temoignage: "témoignage", temoignages: "témoignages", reveil: "réveil", annee: "année", dieu: "Dieu", jesus: "Jésus", "jésus": "Jésus",
+    christ: "Christ", seigneur: "Seigneur", esprit: "Esprit", apotre: "Apôtre", "apôtre": "Apôtre", augustin: "Augustin", mwimpe: "Mwimpe",
+    egradi: "EGRADI", kinshasa: "Kinshasa", biyano: "Biyano", miracle: "Miracle", miracles: "Miracles", "brésil": "Brésil", bresil: "Brésil",
+    judas: "Judas", "noël": "Noël", noel: "Noël", "pâques": "Pâques", paques: "Pâques", "israël": "Israël", rdc: "RDC" };
+  const JOURS_RE = "(?:dimanche|lundi|mardi|mercredi|jeudi|vendredi|samedi)";
+  const DATE_TITRE = new RegExp(String.raw`[\s,/|-]*(?:\b(?:le|du)\s*)?(?:${JOURS_RE}\s*)?\d{1,2}(?:[./-]\d{1,2}[./-]|\s+[a-zéû]+\s+)20\d{2}\b\.?`, "gi");
+  const JOUR_FINAL = new RegExp(String.raw`[\s,/|-]+${JOURS_RE}$`, "i");
+  function titrePropre(t) {
+    let s = t.replace(/^Direct\s*:\s*/i, "").replace(/\s+/g, " ").trim();
+    s = s.replace(/^bienvenue\s+(?:à|a)\s+(?:notre|ce|la)\s+/i, "").replace(/^bienvenue\s+(?:au|aux)\s+/i, "");
+    s = s.replace(/[\s,/|:-]*\b(?:avec|by|par)\b\s*:?\s*(?:l['’]?\s*)?(?:homme|serviteur|ap[oô]tre|ap\.).*$/i, "");
+    s = s.replace(/[\s,/|:-]*(?:l['’]?\s*)?(?:homme\s+(?:de\s+)?dieu\s+)?ap[oô]tre\s+augustin\s+mwimpe\.?.*$/i, "");
+    s = s.replace(DATE_TITRE, "").replace(JOUR_FINAL, "");
+    s = s.replace(/^[\s,/|:.-]+|[\s,/|:.-]+$/g, "");
+    const lettres = s.replace(/[^A-Za-zÀ-ÿ]/g, "");
+    if (lettres && lettres.replace(/[^A-ZÀ-Þ]/g, "").length / lettres.length > 0.6) {
+      s = s.toLocaleLowerCase("fr").replace(/[\p{L}']+/gu, (m) => MOTS_TITRE[m] || m);
+      s = s.replace(/\bjeudi Miracles?\b/g, (m) => "Jeudi " + m.slice(6));
+      s = s.charAt(0).toLocaleUpperCase("fr") + s.slice(1);
+    }
+    return s || t;
+  }
+  // Date écrite dans le titre (« 06.12.2026 ») : plus juste que la date de mise en ligne.
+  function dateVideo(v) {
+    const m = v.titre.match(/\b(\d{1,2})[./-](\d{1,2})[./-](20\d{2})\b/);
+    if (!m) return v.date;
+    const d = `${m[3]}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}`;
+    return isNaN(new Date(d + "T12:00:00")) ? v.date : d;
+  }
   const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
   window.EGRADI_TRADUIRE?.();
@@ -202,8 +235,8 @@
         ${memo.pos[v.id] && memo.duree[v.id] ? `<span class="progression"><span style="width:${Math.min(100, Math.round((memo.pos[v.id] / memo.duree[v.id]) * 100))}%"></span></span>` : ""}
       </div>
       <div class="video-infos">
-        <p class="video-titre">${esc(titrePropre(v.titre))}</p>
-        <p class="video-date">${dateFr(v.date)}${v.partie ? ` · <strong>${tr("partie")} ${v.partie}</strong>` : ""}</p>
+        <p class="video-titre" title="${esc(v.titre)}">${esc(titrePropre(v.titre))}</p>
+        <p class="video-date">${dateFr(dateVideo(v))}${v.partie ? ` · <strong>${tr("partie")} ${v.partie}</strong>` : ""}</p>
       </div>`;
     b.addEventListener("click", () => ouvrirVideo(v));
     return b;
