@@ -1,6 +1,12 @@
 // Généré par actualiser_videos.py — ne pas modifier à la main.
 window.EGRADI_VIDEOS = [
  {
+  "id": "ID17CZWSbjw",
+  "titre": "BIENVENUE À NOTRE CULTE  D'ENSEIGNEMENT, Le 09.12.2026 AVEC: L'HOMME DIEU APOTRE  AUGUSTIN MWIMPE.",
+  "date": "2026-12-09",
+  "description": "WELCOME TO DIVINE GRACE CHURCH – HEADQUARTERS\nLED BY APOSTLE AUGUSTIN MWIMPE MOTO KANDA NA NZAMBE\n\nBienvenue à l’Église Grâce Divine – Direction Générale !\nLa grande famille de l’Église Grâce Divine – Direction Générale, dirigée par L’Apôtre Augustin Mwimpe Moto Kanda na Nzambe, vous ouvre grandement ses portes.\nNous avons la joie de vous inviter à vivre avec nous des moments intenses de prière, d"
+ },
+ {
   "id": "rDT4ajY0-dE",
   "titre": "BIENVENUE À NOTRE CULTE  DOMINICAL, Le 06.12.2026 AVEC: L'HOMME DIEU APOTRE  AUGUSTIN MWIMPE.",
   "date": "2026-12-07",
@@ -88,7 +94,7 @@ window.EGRADI_VIDEOS = [
   "id": "a-JbhBHqI_w",
   "titre": "Direct: CULTE DOMINICA, Le 22.11.2026 AVEC: L'HOMME DE DIEU APOTRE AUGUSTIN MWIMPE.",
   "date": "2026-11-22",
-  "description": "WELCOME TO DIVINE GRACE CHURCH – HEADQUARTERS\nLED BY APOSTLE AUGUSTIN MWIMPE MOTO KANDA NA NZAMBE\n\nBienvenue à l’Église Grâce Divine – Direction Générale !\nLa grande famille de l’Église Grâce Divine – Direction Générale, dirigée par L’Apôtre Augustin Mwimpe Moto Kanda na Nzambe, vous ouvre grandement ses portes.\nNous avons la joie de vous inviter à vivre avec nous des moments intenses de prière, d"
+  "description": ""
  },
  {
   "id": "A6S43T9hwR8",
