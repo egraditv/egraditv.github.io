@@ -117,13 +117,13 @@ window.EGRADI_VIDEOS = [
  {
   "id": "Ahzo-eVHkFg",
   "titre": "NE SOIS PAS JUDAS 《 PREDICATION 》APÔTRE AUGUSTIN MWIMPE",
-  "date": "2026-11-17",
+  "date": "2026-11-18",
   "description": ""
  },
  {
   "id": "a75SkY9Gatk",
   "titre": "LE COEUR DE L'HOMME 《 PREDICATION 》 PASTEUR JOAO MASAKI",
-  "date": "2026-11-17",
+  "date": "2026-11-18",
   "description": ""
  },
  {
