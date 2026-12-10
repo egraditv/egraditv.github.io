@@ -3,7 +3,7 @@ window.EGRADI_VIDEOS = [
  {
   "id": "ID17CZWSbjw",
   "titre": "BIENVENUE À NOTRE CULTE  D'ENSEIGNEMENT, Le 09.12.2026 AVEC: L'HOMME DIEU APOTRE  AUGUSTIN MWIMPE.",
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "description": "WELCOME TO DIVINE GRACE CHURCH – HEADQUARTERS\nLED BY APOSTLE AUGUSTIN MWIMPE MOTO KANDA NA NZAMBE\n\nBienvenue à l’Église Grâce Divine – Direction Générale !\nLa grande famille de l’Église Grâce Divine – Direction Générale, dirigée par L’Apôtre Augustin Mwimpe Moto Kanda na Nzambe, vous ouvre grandement ses portes.\nNous avons la joie de vous inviter à vivre avec nous des moments intenses de prière, d"
  },
  {
@@ -123,13 +123,13 @@ window.EGRADI_VIDEOS = [
  {
   "id": "Ahzo-eVHkFg",
   "titre": "NE SOIS PAS JUDAS 《 PREDICATION 》APÔTRE AUGUSTIN MWIMPE",
-  "date": "2026-11-18",
+  "date": "2026-11-19",
   "description": ""
  },
  {
   "id": "a75SkY9Gatk",
   "titre": "LE COEUR DE L'HOMME 《 PREDICATION 》 PASTEUR JOAO MASAKI",
-  "date": "2026-11-18",
+  "date": "2026-11-19",
   "description": ""
  },
  {
