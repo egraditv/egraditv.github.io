@@ -1,15 +1,15 @@
 // Généré par actualiser_videos.py — ne pas modifier à la main.
 window.EGRADI_VIDEOS = [
  {
-  "id": "TfwJJ4Tuw0M",
+  "id": "aGOpzU0RhUI",
   "titre": "« Kasumbalesa bénie par l'Apôtre AUGUSTIN MWIMPE»",
-  "date": "2026-12-15",
+  "date": "2026-12-16",
   "description": "WELCOME TO DIVINE GRACE CHURCH – HEADQUARTERS\nLED BY APOSTLE AUGUSTIN MWIMPE MOTO KANDA NA NZAMBE\n\nBienvenue à l’Église Grâce Divine – Direction Générale !\nLa grande famille de l’Église Grâce Divine – Direction Générale, dirigée par L’Apôtre Augustin Mwimpe Moto Kanda na Nzambe, vous ouvre grandement ses portes.\nNous avons la joie de vous inviter à vivre avec nous des moments intenses de prière, d"
  },
  {
-  "id": "aGOpzU0RhUI",
+  "id": "TfwJJ4Tuw0M",
   "titre": "« Kasumbalesa bénie par l'Apôtre AUGUSTIN MWIMPE»",
-  "date": "2026-12-13",
+  "date": "2026-12-15",
   "description": "WELCOME TO DIVINE GRACE CHURCH – HEADQUARTERS\nLED BY APOSTLE AUGUSTIN MWIMPE MOTO KANDA NA NZAMBE\n\nBienvenue à l’Église Grâce Divine – Direction Générale !\nLa grande famille de l’Église Grâce Divine – Direction Générale, dirigée par L’Apôtre Augustin Mwimpe Moto Kanda na Nzambe, vous ouvre grandement ses portes.\nNous avons la joie de vous inviter à vivre avec nous des moments intenses de prière, d"
  },
  {
@@ -141,13 +141,13 @@ window.EGRADI_VIDEOS = [
  {
   "id": "Ahzo-eVHkFg",
   "titre": "NE SOIS PAS JUDAS 《 PREDICATION 》APÔTRE AUGUSTIN MWIMPE",
-  "date": "2026-11-17",
+  "date": "2026-11-18",
   "description": ""
  },
  {
   "id": "a75SkY9Gatk",
   "titre": "LE COEUR DE L'HOMME 《 PREDICATION 》 PASTEUR JOAO MASAKI",
-  "date": "2026-11-17",
+  "date": "2026-11-18",
   "description": ""
  },
  {
