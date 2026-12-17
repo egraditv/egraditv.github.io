@@ -27,6 +27,8 @@
   ];
 
   const correspond = (titre, mot) => !mot || new RegExp(mot, "i").test(titre);
+  // Recherche sans accents ni majuscules : « priere » trouve « PRIÈRE », « Prière »…
+  const sansAccents = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
   const dateFr = (iso) =>
     new Date(iso + "T12:00:00").toLocaleDateString(window.EGRADI_LOCALE || "fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
   // Titre lisible pour l'affichage : enlève « Bienvenue à notre… », « avec l'homme de Dieu… » et la date (affichée à part),
@@ -278,13 +280,13 @@
       }
     } catch {}
   }
-  function ouvrirVideo(v, depuisDebut) {
+  function ouvrirVideo(v, depuisDebut, departImpose) {
     if (!v) return;
     videoCourante = v;
     memo.infos[v.id] = { id: v.id, titre: v.titre, date: v.date };
     memo.quand[v.id] = Date.now();
     sauverMemoire();
-    const depart = !depuisDebut && commencee(v.id) ? memo.pos[v.id] : 0;
+    const depart = departImpose > 0 ? departImpose : !depuisDebut && commencee(v.id) ? memo.pos[v.id] : 0;
     $("#fenetre-titre").textContent = titrePropre(v.titre) + (v.partie ? ` — ${tr("partie")} ${v.partie}` : "");
     $("#fenetre-date").textContent = dateFr(v.date);
     $("#depuis-debut").hidden = !depart;
@@ -371,19 +373,22 @@
   });
   $("#fermer").addEventListener("click", () => fenetre.close());
   fenetre.addEventListener("click", (e) => e.target === fenetre && fenetre.close());
-  // Partager un moment précis : lien YouTube qui démarre à la seconde où l'on est
+  // Lien partagé : il ouvre la vidéo DANS l'application EGRADI TV (site ou appli installée), à la seconde voulue.
+  // « ?v=ID&t=SECONDES » est lu au démarrage (voir plus bas). Sur l'ordinateur de test, on donne l'adresse officielle.
+  const ADRESSE_APP = /^https?:\/\/(localhost|127\.0\.0\.1)/.test(location.href) ? "https://egraditv.github.io/" : location.href.split(/[?#]/)[0];
+  const lienVideo = (id, t) => `${ADRESSE_APP}?v=${id}${t ? "&t=" + t : ""}`;
+  // Partager un moment précis : lien qui démarre à la seconde où l'on est
   $("#partager-moment").addEventListener("click", () => {
     if (!videoCourante) return;
     let t = 0;
     try { t = Math.floor(joueur?.getCurrentTime?.() || 0); } catch {}
-    const lien = `https://youtu.be/${videoCourante.id}${t ? "?t=" + t : ""}`;
-    partager(`${tr("moment_texte")} ${minutes(t)} — ${titrePropre(videoCourante.titre)} · EGRADI TV`, lien);
+    partager(`${tr("moment_texte")} ${minutes(t)} — ${titrePropre(videoCourante.titre)} · EGRADI TV`, lienVideo(videoCourante.id, t));
   });
   $("#partager").addEventListener("click", () => {
-    if (videoCourante) partager(`${titrePropre(videoCourante.titre)} — EGRADI TV`, `https://youtu.be/${videoCourante.id}`);
+    if (videoCourante) partager(`${titrePropre(videoCourante.titre)} — EGRADI TV`, lienVideo(videoCourante.id));
   });
   $("#partager-app").addEventListener("click", () =>
-    partager("EGRADI TV — Église Grâce Divine, en direct de Kinshasa", location.href.split("#")[0])
+    partager("EGRADI TV — Église Grâce Divine, en direct de Kinshasa", ADRESSE_APP)
   );
 
   // ---------- Accueil : prochain culte ----------
@@ -674,25 +679,42 @@
 
     if (s.type === "video" || v.canPlayType("application/vnd.apple.mpegurl")) {
       v.src = s.url; // vidéo directe, ou HLS natif (iPhone, Safari, certains Android)
-    } else if (window.Hls?.isSupported()) {
-      hls = new Hls({ liveDurationInfinity: true, capLevelToPlayerSize: true });
-      if (economie() || modeAudio()) {
-        // qualité la plus basse (débit le plus faible) pour économiser les données mobiles
-        hls.on(Hls.Events.MANIFEST_PARSED, (_, d) => {
-          const plusBas = d.levels.reduce((m, l, i) => (l.bitrate < d.levels[m].bitrate ? i : m), 0);
-          hls.autoLevelCapping = plusBas;
-          hls.currentLevel = plusBas;
-        });
-      }
-      hls.loadSource(s.url);
-      hls.attachMedia(v);
-      hls.on(Hls.Events.ERROR, (_, d) => {
-        if (d.fatal) message(tr("direct_indispo"));
-      });
     } else {
-      message("Ce navigateur ne sait pas lire ce direct. Essayez la source YouTube.");
+      // hls.js (≈ 500 Ko) n'est téléchargé qu'ici, quand un direct HLS est vraiment lancé
+      chargerHls().then(() => {
+        if (sourceActive !== s || !v.isConnected) return;
+        if (!window.Hls?.isSupported()) return message("Ce navigateur ne sait pas lire ce direct. Essayez la source YouTube.");
+        lireHls(v, s);
+      }).catch(() => message(tr("direct_indispo")));
     }
     v.play?.().catch(() => {});
+  }
+  let promesseHls = null;
+  function chargerHls() {
+    if (window.Hls) return Promise.resolve();
+    return (promesseHls ||= new Promise((ok, echec) => {
+      const sc = document.createElement("script");
+      sc.src = "https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.min.js";
+      sc.onload = ok;
+      sc.onerror = () => { promesseHls = null; echec(); };
+      document.head.append(sc);
+    }));
+  }
+  function lireHls(v, s) {
+    hls = new Hls({ liveDurationInfinity: true, capLevelToPlayerSize: true });
+    if (economie() || modeAudio()) {
+      // qualité la plus basse (débit le plus faible) pour économiser les données mobiles
+      hls.on(Hls.Events.MANIFEST_PARSED, (_, d) => {
+        const plusBas = d.levels.reduce((m, l, i) => (l.bitrate < d.levels[m].bitrate ? i : m), 0);
+        hls.autoLevelCapping = plusBas;
+        hls.currentLevel = plusBas;
+      });
+    }
+    hls.loadSource(s.url);
+    hls.attachMedia(v);
+    hls.on(Hls.Events.ERROR, (_, d) => {
+      if (d.fatal) message(tr("direct_indispo"));
+    });
   }
 
   $("#sources-direct").innerHTML = SOURCES.length > 1
@@ -715,8 +737,6 @@
 
   function chargerDirect() {
     if (sourceActive || !SOURCES.length) return;
-    // hls.js arrive en « defer » : on attend qu'il soit chargé si besoin.
-    if (document.readyState === "loading") return document.addEventListener("DOMContentLoaded", chargerDirect, { once: true });
     jouerSource(SOURCES[0]);
   }
   function quitterDirect() {
@@ -739,9 +759,11 @@
   let nbAffichees = PAQUET;
   function filtrer(garderNombre) {
     if (garderNombre !== true) nbAffichees = PAQUET;
-    const q = $("#recherche").value.trim().toLowerCase();
+    // Chaque mot tapé doit se trouver dans le titre (complet ou lisible), dans n'importe quel ordre
+    const mots = sansAccents($("#recherche").value).split(/\s+/).filter(Boolean);
+    const texte = (v) => (v._cherche ||= sansAccents(`${v.titre} ${titrePropre(v.titre)}`));
     const source = categorie.favoris ? memo.favoris.map(videoDe).filter(Boolean) : VIDEOS;
-    const resultat = source.filter((v) => correspond(v.titre, categorie.mot) && (!q || v.titre.toLowerCase().includes(q)));
+    const resultat = source.filter((v) => correspond(v.titre, categorie.mot) && mots.every((m) => texte(v).includes(m)));
     remplir($("#liste-videos"), resultat.slice(0, nbAffichees));
     if (categorie.favoris && !resultat.length) $("#liste-videos").innerHTML = `<p class="vide">${tr("maliste_vide")}</p>`;
     $("#plus-videos").hidden = resultat.length <= nbAffichees;
@@ -808,6 +830,38 @@
   afficher();
 
   window.EGRADI_APP = { toast, esc, ouvrirVideo, lireHeure, dureeCulte, JOURS, partager };
+
+  // ---------- Bouton Retour (téléphone) : ferme la fenêtre ouverte au lieu de quitter la page ----------
+  // À l'ouverture d'une fenêtre (vidéo, photo, guide…), on ajoute une étape dans l'historique ;
+  // « Retour » la consomme et ferme la fenêtre. Fermée avec ✕, on retire cette étape nous-mêmes.
+  const fenetresOuvertes = () => [...document.querySelectorAll("dialog[open]")];
+  new MutationObserver((changements) => {
+    for (const { target: d } of changements) {
+      if (d.open) { if (!history.state?.egradiFenetre) history.pushState({ egradiFenetre: true }, ""); }
+      else setTimeout(() => { if (!fenetresOuvertes().length && history.state?.egradiFenetre) history.back(); }, 0);
+    }
+  }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ["open"] });
+  window.addEventListener("popstate", () => {
+    const ouvertes = fenetresOuvertes();
+    if (!ouvertes.length) return;
+    ouvertes.at(-1).close();
+    if (ouvertes.length > 1) history.pushState({ egradiFenetre: true }, ""); // une autre fenêtre reste ouverte
+  });
+
+  // ---------- Lien partagé « ?v=ID&t=SECONDES » : la vidéo s'ouvre directement dans l'application ----------
+  {
+    const params = new URLSearchParams(location.search);
+    const id = params.get("v");
+    if (id && /^[\w-]{11}$/.test(id)) {
+      const v = VIDEOS.find((x) => x.id === id) || memo.infos[id] || { id, titre: "EGRADI TV", date: new Date().toISOString().slice(0, 10) };
+      ouvrirVideo(v, false, Math.max(0, parseInt(params.get("t"), 10) || 0));
+    }
+    if (params.has("v") || params.has("t")) {
+      // On retire ?v= de l'adresse : un rechargement ne rouvre pas la vidéo
+      params.delete("v"); params.delete("t");
+      history.replaceState(history.state, "", location.pathname + (params.size ? "?" + params : "") + location.hash);
+    }
+  }
 
   // ---------- Archives : toute la chaîne YouTube (playlist des mises en ligne) ----------
   $("#charger-archives").addEventListener("click", () => {
