@@ -15,6 +15,7 @@ Tant qu'elle manque, le script ne fait rien.
 import csv
 import datetime as dt
 import io
+import itertools
 import json
 import os
 import pathlib
@@ -34,12 +35,36 @@ CLE_REFUSEE = False
 JOURS = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"]  # ordre de weekday()
 
 
-def envoyer(titre, texte, lien, quand=None, cle_unique=None):
+def codes_rappels(programmes):
+    """Même calcul que plus.js (groupesRappels) : un code par titre de culte, dans l'ordre (1, 2, 3…), plus « F »."""
+    titres = []
+    for p in programmes:
+        if p["titre"] not in titres:
+            titres.append(p["titre"])
+    return {t: str(i + 1) for i, t in enumerate(titres)}, "".join(str(i + 1) for i in range(len(titres))) + "F"
+
+
+def filtres_pour(code, tous):
+    """Abonnés qui veulent ce rappel : sans étiquette « rappels » (= tout coché) OU dont la liste contient ce code.
+    OneSignal ne sait pas chercher « contient » : on énumère les listes possibles qui contiennent le code."""
+    autres = [c for c in tous if c != code]
+    if 2 ** len(autres) * 2 - 1 > 200:  # OneSignal accepte 200 entrées au plus : trop de cultes → tout le monde
+        print(f"Trop de cultes différents pour les rappels au choix ({len(tous)}) : envoi à tous les abonnés.")
+        return None
+    filtres = [{"field": "tag", "key": "rappels", "relation": "not_exists"}]
+    for n in range(len(autres) + 1):
+        for combo in itertools.combinations(autres, n):
+            valeur = "".join(c for c in tous if c == code or c in combo)  # dans l'ordre, comme l'application
+            filtres += [{"operator": "OR"}, {"field": "tag", "key": "rappels", "relation": "=", "value": valeur}]
+    return filtres
+
+
+def envoyer(titre, texte, lien, quand=None, cle_unique=None, filtres=None):
     global CLE_REFUSEE
     corps = {
         "app_id": APP_ID,
         "target_channel": "push",
-        "included_segments": ["Total Subscriptions"],
+        **({"filters": filtres} if filtres else {"included_segments": ["Total Subscriptions"]}),
         "headings": {"en": titre, "fr": titre},
         "contents": {"en": texte, "fr": texte},
         "url": lien,
@@ -181,7 +206,8 @@ def notifier_direct():
         return 0
     # Même ligne, même jour → même clé : OneSignal n'envoie qu'une seule fois, même si le robot tourne toutes les 5 min.
     cle = f"direct-{maintenant:%Y-%m-%d}-{ligne.strip().lower()}"
-    return 0 if envoyer(titre, message, SITE + "#accueil", cle_unique=cle) else 1
+    _, tous = codes_rappels(lire_programmes())
+    return 0 if envoyer(titre, message, SITE + "#accueil", cle_unique=cle, filtres=filtres_pour("F", tous)) else 1
 
 
 def main():
@@ -207,6 +233,7 @@ def main():
         print(f"{jour} : pas de culte au programme.")
         return 0
 
+    codes, tous = codes_rappels(lire_programmes())
     erreurs = 0
     for p in cultes:
         h = re.match(r"(\d{1,2})\s*[h:]\s*(\d{2})?", p["heure"])
@@ -226,7 +253,8 @@ def main():
             if quand <= maintenant + dt.timedelta(minutes=2):
                 print(f"Déjà passé : {titre}")
                 continue
-            if not envoyer(titre, texte, SITE + "#direct", quand, f"{debut:%Y-%m-%d}-{p['jour']}-{p['heure']}-{nom}"):
+            if not envoyer(titre, texte, SITE + "#direct", quand, f"{debut:%Y-%m-%d}-{p['jour']}-{p['heure']}-{nom}",
+                           filtres_pour(codes[p["titre"]], tous)):
                 erreurs += 1
     if erreurs and CLE_REFUSEE and not os.environ.get("MESSAGE"):
         print("Clé OneSignal refusée : rien n'est envoyé tant que le secret ONESIGNAL_API_KEY n'est pas corrigé.")

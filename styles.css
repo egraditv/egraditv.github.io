@@ -214,6 +214,13 @@ main { max-width: 1180px; margin: 0 auto; padding: 0 16px 24px; }
 /* ---------- Notifications ---------- */
 .notif-zone { margin-top: 14px; text-align: center; }
 .notif-zone .note { margin: 8px 0 0; }
+.notif-choix { max-width: 520px; margin: 12px auto 0; text-align: left; border: 1px solid var(--ligne); border-radius: var(--rayon); padding: 10px 14px; background: var(--fond-2); }
+.notif-choix summary { cursor: pointer; font-weight: 700; padding: 4px 0; }
+.notif-liste { display: grid; gap: 4px; margin-top: 6px; }
+.notif-case { display: flex; align-items: flex-start; gap: 10px; padding: 8px 4px; border-radius: 8px; cursor: pointer; }
+.notif-case:hover { background: rgba(255, 255, 255, .04); }
+.notif-case input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--rouge); flex: none; }
+.notif-case strong { display: block; font-size: 13px; color: var(--texte-2); font-weight: 600; }
 
 .prochain {
   position: relative; margin-top: 18px; padding: 18px 20px; border-radius: var(--rayon); overflow: hidden;

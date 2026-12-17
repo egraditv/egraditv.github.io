@@ -72,6 +72,45 @@
       try { await pret; } catch { return; } // OneSignal indisponible (hors du site officiel, réseau…)
       majEtat(OneSignal.User.PushSubscription.optedIn);
       OneSignal.User.PushSubscription.addEventListener("change", (e) => majEtat(e.current.optedIn));
+      brancherChoixRappels(OneSignal);
+    });
+  }
+
+  // ---------- Rappels au choix par culte ----------
+  // Tous les choix tiennent dans UNE étiquette OneSignal « rappels » (le forfait gratuit limite le nombre d'étiquettes) :
+  // la liste des codes cochés, dans l'ordre. Code d'un culte = son rang (1, 2, 3…) parmi les titres de config.programmes
+  // (même titre = même code, ex. lundi et mardi) ; « F » = directs Facebook annoncés par l'équipe.
+  // Pas d'étiquette = tout est coché. notifier_cultes.py refait exactement le même calcul.
+  // ⚠ Changer l'ordre ou les titres des programmes décale les codes : les choix déjà faits seraient à refaire.
+  function groupesRappels() {
+    const groupes = [];
+    for (const p of C.programmes) {
+      let g = groupes.find((x) => x.titre === p.titre);
+      if (!g) groupes.push((g = { titre: p.titre, jours: [], code: String(groupes.length + 1) }));
+      g.jours.push(p.jour);
+    }
+    return [...groupes, { titre: tr("notif_fb"), jours: [], code: "F" }];
+  }
+  const CLE_RAPPELS = "egradi-rappels";
+  function brancherChoixRappels(OneSignal) {
+    const bloc = $("#notif-choix");
+    const groupes = groupesRappels();
+    const tous = groupes.map((g) => g.code).join("");
+    let choix = localStorage.getItem(CLE_RAPPELS) ?? (() => { try { return OneSignal.User.getTags?.()?.rappels; } catch { return null; } })() ?? tous;
+    $("#notif-liste").innerHTML = groupes.map((g) => `
+      <label class="notif-case"><input type="checkbox" value="${g.code}"${choix.includes(g.code) ? " checked" : ""}>
+        <span><strong>${esc(g.jours.join(" et ") || "Facebook")}</strong> ${esc(g.titre)}</span></label>`).join("");
+    const montrer = () => { bloc.hidden = !OneSignal.User.PushSubscription.optedIn; };
+    montrer();
+    OneSignal.User.PushSubscription.addEventListener("change", montrer);
+    $("#notif-liste").addEventListener("change", () => {
+      choix = [...$("#notif-liste").querySelectorAll("input:checked")].map((c) => c.value).join("");
+      localStorage.setItem(CLE_RAPPELS, choix);
+      try {
+        if (choix === tous) OneSignal.User.removeTag("rappels");
+        else OneSignal.User.addTag("rappels", choix || "aucun");
+        toast(choix ? tr("notif_enregistre") : tr("notif_aucun"));
+      } catch { toast(tr("notif_erreur")); }
     });
   }
 
