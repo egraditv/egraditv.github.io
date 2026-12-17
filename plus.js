@@ -115,19 +115,75 @@
     .join("");
   if (!elements.length) $("#galerie").previousElementSibling.hidden = true;
   const visio = $("#visionneuse");
-  $("#galerie").addEventListener("click", (e) => {
-    const b = e.target.closest(".galerie-item");
-    if (!b) return;
-    const el = elements[b.dataset.i];
+  // ---------- Diaporama : flèches ‹ ›, glisser du doigt, touches ← →, défilement automatique toutes les 4 s ----------
+  let serieDiapo = elements, posDiapo = 0, minuterieDiapo = null;
+  const DELAI_DIAPO = 4000;
+  function montrerDiapo(i) {
+    posDiapo = (i + serieDiapo.length) % serieDiapo.length;
+    const el = serieDiapo[posDiapo];
     const img = $("#visionneuse-img");
     img.onerror = () => { img.onerror = null; img.src = el.src; }; // la grande image n'existe pas toujours
     img.src = el.grande || el.src;
+    img.alt = el.legende || "";
     $("#visionneuse-legende").textContent = el.legende || "";
+    $("#diapo-compteur").textContent = serieDiapo.length > 1 ? `${posDiapo + 1} / ${serieDiapo.length}` : "";
     const lien = $("#visionneuse-video");
     lien.hidden = !el.video;
-    lien.onclick = () => { visio.close(); A.ouvrirVideo(VIDEOS.find((v) => v.id === el.video)); };
-    visio.showModal();
+    lien.onclick = () => { visio.close(); A.ouvrirVideo(VIDEOS.find((v) => v.id === el.video) || { id: el.video, titre: el.legende || "EGRADI TV", date: new Date().toISOString().slice(0, 10) }); };
+    const suivante = serieDiapo[(posDiapo + 1) % serieDiapo.length]; // on prépare la photo suivante
+    if (suivante) new Image().src = suivante.grande || suivante.src;
+  }
+  function majDefilement() {
+    const b = $("#diapo-lecture");
+    b.textContent = minuterieDiapo ? tr("diapo_pause") : tr("diapo_lecture");
+    b.setAttribute("aria-pressed", !!minuterieDiapo);
+  }
+  function defilerDiapo(oui) {
+    clearInterval(minuterieDiapo);
+    minuterieDiapo = oui && serieDiapo.length > 1 ? setInterval(() => montrerDiapo(posDiapo + 1), DELAI_DIAPO) : null;
+    majDefilement();
+  }
+  function ouvrirDiapo(liste, i, auto) {
+    serieDiapo = liste;
+    visio.classList.toggle("seule", liste.length < 2);
+    montrerDiapo(i);
+    if (!visio.open) visio.showModal();
+    defilerDiapo(auto);
+  }
+  $("#galerie").addEventListener("click", (e) => {
+    const b = e.target.closest(".galerie-item");
+    if (b) ouvrirDiapo(elements, +b.dataset.i, false);
   });
+  // Boutons « Diaporama » : toute la galerie, puis un bouton par album (ex. Kasumbalesa)
+  const albumsDiapo = [...new Set(elements.map((el) => el.album).filter(Boolean))];
+  $("#galerie-diapos").innerHTML = elements.length > 1
+    ? [`<button type="button" class="bouton principal" data-album="">${tr("diapo_btn")}</button>`,
+       ...albumsDiapo.map((a) => `<button type="button" class="bouton" data-album="${esc(a)}">▶ ${esc(a)}</button>`)].join("")
+    : "";
+  $("#galerie-diapos").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-album]");
+    if (!b) return;
+    const liste = b.dataset.album ? elements.filter((el) => el.album === b.dataset.album) : elements;
+    ouvrirDiapo(liste, 0, true);
+  });
+  // Un geste de l'utilisateur met le défilement en pause
+  const diapoALaMain = (sens) => { defilerDiapo(false); montrerDiapo(posDiapo + sens); };
+  $("#diapo-prec").addEventListener("click", () => diapoALaMain(-1));
+  $("#diapo-suiv").addEventListener("click", () => diapoALaMain(1));
+  $("#diapo-lecture").addEventListener("click", () => defilerDiapo(!minuterieDiapo));
+  visio.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") diapoALaMain(-1);
+    else if (e.key === "ArrowRight") diapoALaMain(1);
+  });
+  let departXDiapo = null;
+  visio.addEventListener("touchstart", (e) => { departXDiapo = e.touches[0].clientX; }, { passive: true });
+  visio.addEventListener("touchend", (e) => {
+    if (departXDiapo === null) return;
+    const dx = e.changedTouches[0].clientX - departXDiapo;
+    departXDiapo = null;
+    if (Math.abs(dx) > 50) diapoALaMain(dx < 0 ? 1 : -1);
+  });
+  visio.addEventListener("close", () => defilerDiapo(false));
   $("#fermer-visionneuse").addEventListener("click", () => visio.close());
   visio.addEventListener("click", (e) => e.target === visio && visio.close());
 

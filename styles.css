@@ -500,7 +500,20 @@ address { font-style: normal; line-height: 1.8; }
 .visionneuse::backdrop { background: rgba(3, 6, 15, .92); }
 .visionneuse img { width: 100%; max-height: 72vh; object-fit: contain; border-radius: 10px; display: block; }
 .visionneuse p { margin: 10px 0; font-size: 14px; }
-.visionneuse .fermer { position: absolute; top: 18px; right: 18px; z-index: 1; }
+.visionneuse .fermer { position: absolute; top: 18px; right: 18px; z-index: 1; background: rgba(0, 0, 0, .6); color: #fff; }
+/* Diaporama */
+.galerie-diapos { margin-top: 0; margin-bottom: 12px; }
+.diapo-cadre { position: relative; }
+.diapo-fleche {
+  position: absolute; top: 50%; transform: translateY(-50%); width: 46px; height: 46px; border-radius: 50%; border: 0;
+  background: rgba(0, 0, 0, .55); color: #fff; font-size: 32px; line-height: 1; cursor: pointer; display: grid; place-items: center; padding-bottom: 4px;
+}
+.diapo-fleche:hover, .diapo-fleche:focus-visible { background: var(--rouge); }
+.diapo-prec { left: 8px; }
+.diapo-suiv { right: 8px; }
+.diapo-barre { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 10px; }
+.diapo-compteur { font-size: 14px; color: var(--texte-2, #aab); font-variant-numeric: tabular-nums; }
+.visionneuse.seule .diapo-fleche, .visionneuse.seule .diapo-barre { display: none; }
 
 /* ---------- En-tête sur petits téléphones : tout doit tenir sur une ligne ---------- */
 .marque { min-width: 0; }

@@ -290,6 +290,7 @@
       <div id="liste-pasteurs" class="pasteurs"></div>
 
       <h2 class="titre-section" data-i18n="galerie_titre">Galerie</h2>
+      <div id="galerie-diapos" class="actions galerie-diapos"></div>
       <div id="galerie" class="galerie"></div>
       <h2 class="titre-section" data-i18n="contact_titre">Nous contacter</h2>
       <div class="bloc contact">
@@ -402,7 +403,15 @@
 
   <dialog id="visionneuse" class="visionneuse">
     <button class="fermer" id="fermer-visionneuse" aria-label="Fermer">✕</button>
-    <img id="visionneuse-img" alt="">
+    <div class="diapo-cadre">
+      <img id="visionneuse-img" alt="">
+      <button type="button" class="diapo-fleche diapo-prec" id="diapo-prec" aria-label="Photo précédente">‹</button>
+      <button type="button" class="diapo-fleche diapo-suiv" id="diapo-suiv" aria-label="Photo suivante">›</button>
+    </div>
+    <div class="diapo-barre">
+      <span id="diapo-compteur" class="diapo-compteur"></span>
+      <button type="button" id="diapo-lecture" class="bouton petit" aria-pressed="false"></button>
+    </div>
     <p id="visionneuse-legende"></p>
     <a id="visionneuse-video" class="bouton principal" hidden data-i18n="voir_video">▶ Voir la vidéo</a>
   </dialog>
