@@ -197,13 +197,6 @@ window.EGRADI = {
   // puis automatiquement les images des derniers cultes publiés sur YouTube.
   galerie: {
     photos: [
-      // Croisade « EL » à Kasumbalesa (décembre 2026) : affiche + images des directs YouTube ; « video » = bouton « Voir la vidéo »
-      { src: "photos/kasumbalesa-affiche-petite.jpg", grande: "photos/kasumbalesa-affiche.jpg", legende: "Croisade « EL » · Église Rehoboth-Chrétienne de Kasumbalesa, avec l'Apôtre Augustin Mwimpe · 29 nov. – 29 déc. 2026", video: "68Kd5Ha_Qz4", album: "Kasumbalesa" },
-      { src: "photos/kasumbalesa-1.jpg", legende: "Kasumbalesa bénie par l'Apôtre Augustin Mwimpe · décembre 2026", video: "aGOpzU0RhUI", album: "Kasumbalesa" },
-      { src: "photos/kasumbalesa-2.jpg", legende: "Kasumbalesa bénie par l'Apôtre Augustin Mwimpe · décembre 2026", video: "aGOpzU0RhUI", album: "Kasumbalesa" },
-      { src: "photos/kasumbalesa-3.jpg", legende: "Kasumbalesa : prière pour les fidèles · décembre 2026", video: "TfwJJ4Tuw0M", album: "Kasumbalesa" },
-      { src: "photos/kasumbalesa-4.jpg", legende: "Kasumbalesa bénie par l'Apôtre Augustin Mwimpe · décembre 2026", video: "TfwJJ4Tuw0M", album: "Kasumbalesa" },
-      { src: "photos/kasumbalesa-5.jpg", legende: "Kasumbalesa bénie par l'Apôtre Augustin Mwimpe · décembre 2026", video: "TfwJJ4Tuw0M", album: "Kasumbalesa" },
       // Équipe de presse EGRADI TV (Réveillon 2026) : la photo avec l'Apôtre en premier
       { src: "photos/presse-1-apotre-petite.jpg", grande: "photos/presse-1-apotre.jpg", legende: "L'Apôtre Augustin Mwimpe avec l'équipe de presse EGRADI TV · Réveillon 2026" },
       { src: "photos/presse-2-equipe-petite.jpg", grande: "photos/presse-2-equipe.jpg", legende: "Équipe de presse EGRADI TV · Réveillon 2026" },
