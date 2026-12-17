@@ -381,7 +381,10 @@
   <dialog id="fenetre-video" class="fenetre-video">
     <div class="fenetre-entete">
       <h3 id="fenetre-titre"></h3>
-      <button id="fermer" class="fermer" aria-label="Fermer">✕</button>
+      <span class="fenetre-commandes">
+        <button id="mini-bouton" class="fermer mini-bouton" type="button" aria-label="Réduire : la vidéo continue en petit" title="Réduire : la vidéo continue en petit">⤡</button>
+        <button id="fermer" class="fermer" aria-label="Fermer">✕</button>
+      </span>
     </div>
     <div class="lecteur"><iframe id="lecteur-video" title="Vidéo" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
       <div id="audio-commandes" class="audio-commandes" hidden>

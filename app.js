@@ -301,7 +301,9 @@
     const f = ancien.cloneNode(false);
     f.src = `https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0&enablejsapi=1&start=${depart}&origin=${encodeURIComponent(location.origin)}`;
     ancien.replaceWith(f);
-    if (!fenetre.open) fenetre.showModal();
+    if (estMini()) agrandir();
+    else if (!fenetre.open) fenetre.showModal();
+    majBoutonMini();
     if (depart) toast(`${tr("reprise")} ${minutes(depart)}`);
     joueur = null;
     chargerApiYT().then(() => {
@@ -365,6 +367,8 @@
     try { $("#audio-temps").textContent = `${minutes(joueur.getCurrentTime())} / ${minutes(joueur.getDuration() || 0)}`; } catch {}
   }, 1000);
   fenetre.addEventListener("close", () => {
+    if (fenetre.open) return; // passage grand ⇄ petit (fermée puis rouverte aussitôt) : la vidéo continue
+    fenetre.classList.remove("mini");
     noterPosition();
     clearInterval(minuterieLecture);
     joueur = null;
@@ -372,6 +376,35 @@
     rafraichirListes();
   });
   $("#fermer").addEventListener("click", () => fenetre.close());
+
+  // ---------- Mini-lecteur : la vidéo continue en petit en bas de l'écran pendant qu'on navigue ----------
+  // La même fenêtre passe de « modale » (plein écran, page bloquée) à « non modale » (petite, page utilisable) :
+  // le lecteur YouTube n'est jamais rechargé, la lecture continue sans coupure.
+  const estMini = () => fenetre.classList.contains("mini");
+  function majBoutonMini() {
+    const b = $("#mini-bouton"), m = estMini();
+    b.textContent = m ? "⤢" : "⤡";
+    b.title = m ? tr("mini_agrandir") : tr("mini_reduire");
+    b.setAttribute("aria-label", b.title);
+  }
+  function reduire() {
+    if (!fenetre.open || estMini()) return;
+    fenetre.close();
+    fenetre.classList.add("mini");
+    fenetre.show();
+    majBoutonMini();
+    if (!localStorage.getItem("egradi-mini-vu")) { toast(tr("mini_toast")); localStorage.setItem("egradi-mini-vu", "1"); }
+  }
+  function agrandir() {
+    if (!estMini()) return;
+    fenetre.close();
+    fenetre.classList.remove("mini");
+    fenetre.showModal();
+    majBoutonMini();
+  }
+  $("#mini-bouton").addEventListener("click", () => (estMini() ? agrandir() : reduire()));
+  // Un appui sur le titre du mini-lecteur le remet en grand
+  $("#fenetre-titre").addEventListener("click", () => estMini() && agrandir());
   fenetre.addEventListener("click", (e) => e.target === fenetre && fenetre.close());
   // Lien partagé : il ouvre la vidéo DANS l'application EGRADI TV (site ou appli installée), à la seconde voulue.
   // « ?v=ID&t=SECONDES » est lu au démarrage (voir plus bas). Sur l'ordinateur de test, on donne l'adresse officielle.
@@ -872,7 +905,7 @@
     const vue = document.getElementById(id)?.classList.contains("vue") ? id : "accueil";
     document.querySelectorAll(".vue").forEach((s) => s.classList.toggle("active", s.id === vue));
     document.querySelectorAll(".barre-nav a").forEach((a) => a.classList.toggle("active", a.dataset.vue === vue));
-    if (vue === "direct") chargerDirect();
+    if (vue === "direct") { chargerDirect(); if (estMini()) try { joueur?.pauseVideo(); } catch {} }
     else quitterDirect(); // coupe le direct (et les données mobiles) quand on change de page
     window.scrollTo(0, 0);
   }
@@ -884,14 +917,22 @@
   // ---------- Bouton Retour (téléphone) : ferme la fenêtre ouverte au lieu de quitter la page ----------
   // À l'ouverture d'une fenêtre (vidéo, photo, guide…), on ajoute une étape dans l'historique ;
   // « Retour » la consomme et ferme la fenêtre. Fermée avec ✕, on retire cette étape nous-mêmes.
-  const fenetresOuvertes = () => [...document.querySelectorAll("dialog[open]")];
+  const fenetresOuvertes = () => [...document.querySelectorAll("dialog[open]:not(.mini)")];
+  // On regarde l'état FINAL (pas chaque changement) : fermer puis rouvrir aussitôt (passage au mini-lecteur)
+  // ne doit retirer qu'UNE étape de l'historique, jamais deux.
+  let verifPrevue = false, retourEnCours = false;
   new MutationObserver((changements) => {
-    for (const { target: d } of changements) {
-      if (d.open) { if (!history.state?.egradiFenetre) history.pushState({ egradiFenetre: true }, ""); }
-      else setTimeout(() => { if (!fenetresOuvertes().length && history.state?.egradiFenetre) history.back(); }, 0);
-    }
+    if (!changements.some((c) => c.target.tagName === "DIALOG")) return; // pas les <details open>
+    if (fenetresOuvertes().length) { if (!history.state?.egradiFenetre) history.pushState({ egradiFenetre: true }, ""); return; }
+    if (verifPrevue) return;
+    verifPrevue = true;
+    setTimeout(() => {
+      verifPrevue = false;
+      if (!retourEnCours && !fenetresOuvertes().length && history.state?.egradiFenetre) { retourEnCours = true; history.back(); }
+    }, 0);
   }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ["open"] });
   window.addEventListener("popstate", () => {
+    retourEnCours = false;
     const ouvertes = fenetresOuvertes();
     if (!ouvertes.length) return;
     ouvertes.at(-1).close();
