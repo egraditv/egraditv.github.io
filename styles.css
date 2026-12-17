@@ -183,6 +183,7 @@ main { max-width: 1180px; margin: 0 auto; padding: 0 16px 24px; }
 .flash-bouton { text-decoration: none; justify-content: center; }
 .flash-bouton.flash-facebook { background: #1877f2; color: #fff; font-size: 16px; padding: 12px 22px; animation: none; box-shadow: 0 4px 14px rgba(0, 0, 0, .25); }
 .flash-bouton.flash-facebook path { fill: #fff; }
+.flash-culte.manuel .flash-bouton.principal-fb { font-size: 18px; padding: 16px 26px; }
 .bouton.bouton-facebook { display: inline-flex; align-items: center; gap: 8px; background: #1877f2; border-color: #1877f2; color: #fff; }
 /* moins de 30 min avant le culte : le bandeau pulse plus fort */
 .flash-culte.imminent { animation: flash-entree .6s cubic-bezier(.2, .9, .3, 1.3) both, flash-fond 3s linear infinite, flash-battement 1.4s ease-in-out infinite; }

@@ -593,6 +593,29 @@
     }).catch(() => {});
   }
 
+  // ---------- Flash « EN DIRECT » déclenché à la main (onglet « direct » : lien | titre | date | fin) ----------
+  // L'équipe colle le lien du direct (Facebook…) en ligne 2 : le flash apparaît chez tout le monde.
+  // date (facultative, JJ/MM/AAAA ou AAAA-MM-JJ) : seulement ce jour-là. fin (facultative, ex. 21h00) : disparaît à cette heure.
+  // Pour arrêter le flash : effacer la ligne 2. L'onglet est relu toutes les 2 minutes (Google met jusqu'à ~5 min à publier).
+  if (F.direct) {
+    const lireDirect = () => {
+      if (document.hidden) return;
+      fetch(F.direct, { cache: "no-store" }).then((r) => r.ok ? r.text() : Promise.reject()).then((t) => {
+        const [entete = [], ligne = []] = lireCSV(t);
+        const col = (nom, defaut) => { const i = entete.findIndex((x) => x.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "") === nom); return i >= 0 ? i : defaut; };
+        const val = (nom, defaut) => (ligne[col(nom, defaut)] || "").trim();
+        let date = val("date", 2);
+        const fr = date.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+        if (fr) date = `${fr[3]}-${fr[2].padStart(2, "0")}-${fr[1].padStart(2, "0")}`;
+        if (date && !/^\d{4}-\d{2}-\d{2}$/.test(date)) date = "";
+        A.definirFlashManuel({ lien: val("lien", 0), titre: val("titre", 1), date, fin: val("fin", 3) });
+      }).catch(() => {});
+    };
+    lireDirect();
+    setInterval(lireDirect, 2 * 60000);
+    document.addEventListener("visibilitychange", lireDirect);
+  }
+
   // ---------- Rappels : fichier agenda (.ics) avec les cultes de la semaine, rappel 30 min avant ----------
   const BYDAY = ["SU", "MO", "TU", "WE", "TH", "FR", "SA"];
   const avecHeure = C.programmes.map((p) => ({ p, h: A.lireHeure(p.heure) })).filter((x) => x.h);

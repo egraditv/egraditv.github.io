@@ -475,8 +475,45 @@
   // donc le bouton Facebook est proposé à côté du direct de l'application, aux heures des cultes.
   const FACEBOOK_DIRECT = C.facebookDirect ?? (C.ailleurs || []).find((a) => /facebook\.com/.test(a.url || ""))?.url ?? "";
   const LOGO_FB = `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">${LOGOS.facebook}</svg>`;
+  // Flash déclenché à la main par l'équipe (onglet « direct » du tableau Google, lu par plus.js) :
+  // { lien, titre, date: "AAAA-MM-JJ" | "", fin: "21h00" | "" }. Il passe avant le flash du programme.
+  let flashManuel = null;
+  function manuelActif() {
+    const f = flashManuel;
+    if (!f) return false;
+    const k = kinshasa(), aujourdhuiIso = k.toISOString().slice(0, 10);
+    if (f.date && f.date !== aujourdhuiIso) return false; // seulement le jour indiqué
+    const fin = lireHeure(f.fin);
+    if (fin && k.getUTCHours() * 60 + k.getUTCMinutes() >= fin.h * 60 + fin.m) return false; // après l'heure de fin
+    return true;
+  }
+  function dessinerFlashManuel(el) {
+    const f = flashManuel, surFb = /facebook\.com|fb\.watch/i.test(f.lien);
+    el.className = "flash-culte en-direct manuel";
+    el.setAttribute("aria-label", `${tr("flash_tag_live")} : ${f.titre || tr("flash_manuel_defaut")}`);
+    el.innerHTML = `
+      <span class="flash-eclat" aria-hidden="true"></span>
+      <span class="flash-tag"><span class="flash-eclair" aria-hidden="true">⚡</span> ${tr("flash_tag_live")}</span>
+      <span class="flash-corps">
+        <span class="flash-titre">${esc(f.titre || tr("flash_manuel_defaut"))}</span>
+        <span class="flash-infos"><span class="flash-etat"><span class="point"></span> ${surFb ? tr("flash_sur_fb") : tr("flash_live")}</span></span>
+        <span class="flash-appel">👉 ${tr("flash_rejoindre")}</span>
+      </span>
+      <span class="flash-boutons">
+        ${surFb
+          ? `<a class="flash-bouton flash-facebook principal-fb" href="${esc(f.lien)}" target="_blank" rel="noopener">${LOGO_FB} ${tr("flash_facebook")}</a>`
+          : `<a class="flash-bouton" href="${esc(f.lien)}" target="_blank" rel="noopener"><span class="point"></span> ${tr("flash_regarder")}</a>`}
+      </span>`;
+    el.hidden = false;
+  }
+  function definirFlashManuel(f) {
+    const avant = JSON.stringify(flashManuel);
+    flashManuel = f && /^https:\/\//i.test(f.lien || "") ? f : null;
+    if (JSON.stringify(flashManuel) !== avant) afficherFlash();
+  }
   function afficherFlash() {
     const el = $("#flash-culte");
+    if (manuelActif()) return dessinerFlashManuel(el);
     const c = cultesDuJour()[0];
     if (!c) { el.hidden = true; el.className = "flash-culte"; return; }
     const live = c.ecart <= 0;
@@ -504,8 +541,11 @@
     el.hidden = false;
   }
   // Tout le bandeau ouvre le direct de l'application, sauf le bouton Facebook (lien à part)
+  // (flash manuel : tout le bandeau ouvre le lien donné par l'équipe)
   $("#flash-culte").addEventListener("click", (e) => {
-    if (!e.target.closest("a")) location.hash = "#direct";
+    if (e.target.closest("a")) return;
+    if (manuelActif()) window.open(flashManuel.lien, "_blank", "noopener");
+    else location.hash = "#direct";
   });
   afficherFlash();
   setInterval(afficherFlash, 20000);
@@ -841,7 +881,7 @@
   window.addEventListener("hashchange", afficher);
   afficher();
 
-  window.EGRADI_APP = { toast, esc, ouvrirVideo, lireHeure, dureeCulte, JOURS, partager };
+  window.EGRADI_APP = { toast, esc, ouvrirVideo, lireHeure, dureeCulte, JOURS, partager, definirFlashManuel };
 
   // ---------- Bouton Retour (téléphone) : ferme la fenêtre ouverte au lieu de quitter la page ----------
   // À l'ouverture d'une fenêtre (vidéo, photo, guide…), on ajoute une étape dans l'historique ;
