@@ -500,9 +500,10 @@
         <span class="flash-appel">👉 ${tr("flash_rejoindre")}</span>
       </span>
       <span class="flash-boutons">
+        <a class="flash-bouton" href="#direct"><span class="point"></span> ${tr("flash_bouton")}</a>
         ${surFb
-          ? `<a class="flash-bouton flash-facebook principal-fb" href="${esc(f.lien)}" target="_blank" rel="noopener">${LOGO_FB} ${tr("flash_facebook")}</a>`
-          : `<a class="flash-bouton" href="${esc(f.lien)}" target="_blank" rel="noopener"><span class="point"></span> ${tr("flash_regarder")}</a>`}
+          ? `<a class="flash-bouton flash-facebook" href="${esc(f.lien)}" target="_blank" rel="noopener">${LOGO_FB} ${tr("flash_facebook")}</a>`
+          : `<a class="flash-bouton flash-facebook" href="${esc(f.lien)}" target="_blank" rel="noopener">▶ ${tr("flash_regarder")}</a>`}
       </span>`;
     el.hidden = false;
   }
@@ -541,11 +542,8 @@
     el.hidden = false;
   }
   // Tout le bandeau ouvre le direct de l'application, sauf le bouton Facebook (lien à part)
-  // (flash manuel : tout le bandeau ouvre le lien donné par l'équipe)
   $("#flash-culte").addEventListener("click", (e) => {
-    if (e.target.closest("a")) return;
-    if (manuelActif()) window.open(flashManuel.lien, "_blank", "noopener");
-    else location.hash = "#direct";
+    if (!e.target.closest("a")) location.hash = "#direct";
   });
   afficherFlash();
   setInterval(afficherFlash, 20000);
