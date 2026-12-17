@@ -607,14 +607,41 @@
     return lignes.filter((l) => l.some((x) => x.trim()));
   }
   const F = C.feuilles || {};
-  if (F.annonces) {
+  // Une ligne qui commence par « DIRECT » déclenche le flash « EN DIRECT » chez tout le monde (elle n'est pas
+  // affichée dans le bandeau) : DIRECT <lien> <titre facultatif> [JJ/MM/AAAA] [jusqu'à 21h00]
+  // Ex. : DIRECT https://www.facebook.com/MWIMPE/live_videos Veillée de prière jusqu'à 23h00
+  // Effacer la ligne arrête le flash. L'onglet est relu toutes les 2 minutes (Google met jusqu'à ~5 min à publier).
+  function lireLigneDirect(texte) {
+    let reste = texte.replace(/^direct\s*:?\s*/i, "");
+    const lien = (reste.match(/https:\/\/\S+/i) || [""])[0];
+    reste = reste.replace(lien, " ");
+    let fin = "";
+    reste = reste.replace(/(?:jusqu['’]?\s*(?:à|a)|fin\s*:?)\s*(\d{1,2}\s*[h:]\s*\d{0,2})/i, (_, h) => { fin = h; return " "; });
+    let date = "";
+    reste = reste.replace(/\b(\d{1,2})[/.-](\d{1,2})[/.-](20\d{2})\b/, (_, j, m, a) => { date = `${a}-${m.padStart(2, "0")}-${j.padStart(2, "0")}`; return " "; });
+    const titre = reste.replace(/\s+/g, " ").replace(/^[\s:·|–-]+|[\s:·|–-]+$/g, "");
+    return { lien, titre, date, fin };
+  }
+  let dernierBandeau = "";
+  function lireAnnonces() {
+    if (document.hidden) return;
     fetch(F.annonces, { cache: "no-store" }).then((r) => r.ok ? r.text() : Promise.reject()).then((t) => {
-      const annonces = lireCSV(t).map((l) => l[0].trim()).filter((a) => a && !/^annonce/i.test(a));
+      const lignes = lireCSV(t).map((l) => l.map((x) => x.trim()).filter(Boolean).join(" ")).filter((a) => a && !/^annonce/i.test(a));
+      const direct = lignes.find((a) => /^direct\b/i.test(a) && /https:\/\//i.test(a));
+      A.definirFlashManuel(direct ? lireLigneDirect(direct) : null);
+      const annonces = lignes.filter((a) => !/^direct\b/i.test(a));
       if (!annonces.length) return;
       const html = annonces.map((a) => `<span>${esc(a)}</span>`).join("");
+      if (html === dernierBandeau) return; // inchangé : on ne relance pas le défilement
+      dernierBandeau = html;
       $("#bandeau-texte").innerHTML = html + html;
       $(".bandeau").hidden = false;
     }).catch(() => {});
+  }
+  if (F.annonces) {
+    lireAnnonces();
+    setInterval(lireAnnonces, 2 * 60000);
+    document.addEventListener("visibilitychange", lireAnnonces);
   }
   if (F.evenements) {
     fetch(F.evenements, { cache: "no-store" }).then((r) => r.ok ? r.text() : Promise.reject()).then((t) => {
@@ -647,29 +674,6 @@
         </figure>`).join("");
       $("#bloc-temoignages").hidden = false;
     }).catch(() => {});
-  }
-
-  // ---------- Flash « EN DIRECT » déclenché à la main (onglet « direct » : lien | titre | date | fin) ----------
-  // L'équipe colle le lien du direct (Facebook…) en ligne 2 : le flash apparaît chez tout le monde.
-  // date (facultative, JJ/MM/AAAA ou AAAA-MM-JJ) : seulement ce jour-là. fin (facultative, ex. 21h00) : disparaît à cette heure.
-  // Pour arrêter le flash : effacer la ligne 2. L'onglet est relu toutes les 2 minutes (Google met jusqu'à ~5 min à publier).
-  if (F.direct) {
-    const lireDirect = () => {
-      if (document.hidden) return;
-      fetch(F.direct, { cache: "no-store" }).then((r) => r.ok ? r.text() : Promise.reject()).then((t) => {
-        const [entete = [], ligne = []] = lireCSV(t);
-        const col = (nom, defaut) => { const i = entete.findIndex((x) => x.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "") === nom); return i >= 0 ? i : defaut; };
-        const val = (nom, defaut) => (ligne[col(nom, defaut)] || "").trim();
-        let date = val("date", 2);
-        const fr = date.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
-        if (fr) date = `${fr[3]}-${fr[2].padStart(2, "0")}-${fr[1].padStart(2, "0")}`;
-        if (date && !/^\d{4}-\d{2}-\d{2}$/.test(date)) date = "";
-        A.definirFlashManuel({ lien: val("lien", 0), titre: val("titre", 1), date, fin: val("fin", 3) });
-      }).catch(() => {});
-    };
-    lireDirect();
-    setInterval(lireDirect, 2 * 60000);
-    document.addEventListener("visibilitychange", lireDirect);
   }
 
   // ---------- Rappels : fichier agenda (.ics) avec les cultes de la semaine, rappel 30 min avant ----------

@@ -162,10 +162,9 @@ window.EGRADI = {
   //   annonces   : une annonce par ligne → remplace le bandeau INFOS
   //   evenements : colonnes date | heure | titre | lieu | description | affiche → remplace les événements ci-dessous
   feuilles: {
+    // annonces : une ligne « DIRECT <lien> <titre> [jusqu'à 21h00] » déclenche le flash « EN DIRECT » (voir plus.js)
     annonces: "https://docs.google.com/spreadsheets/d/e/2PACX-1vT0sJDxxzV6nr2eb6OfAoO6cZR4TCR2Y4yzuQhlgnOLMWUGhS88PU6ZS_GV2DdqiCK5i934ykQZOHp-/pub?gid=0&single=true&output=csv",
     evenements: "https://docs.google.com/spreadsheets/d/e/2PACX-1vT0sJDxxzV6nr2eb6OfAoO6cZR4TCR2Y4yzuQhlgnOLMWUGhS88PU6ZS_GV2DdqiCK5i934ykQZOHp-/pub?gid=643089568&single=true&output=csv",
-    // direct : onglet « direct » (lien | titre | date | fin). Ligne 2 remplie → flash « EN DIRECT » chez tout le monde.
-    direct: "",
     // temoignages : colonnes nom | ville | temoignage | date → section « Ils témoignent » (page Prière)
     temoignages: "https://docs.google.com/spreadsheets/d/e/2PACX-1vT0sJDxxzV6nr2eb6OfAoO6cZR4TCR2Y4yzuQhlgnOLMWUGhS88PU6ZS_GV2DdqiCK5i934ykQZOHp-/pub?gid=1468936601&single=true&output=csv",
   },

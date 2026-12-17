@@ -475,7 +475,7 @@
   // donc le bouton Facebook est proposé à côté du direct de l'application, aux heures des cultes.
   const FACEBOOK_DIRECT = C.facebookDirect ?? (C.ailleurs || []).find((a) => /facebook\.com/.test(a.url || ""))?.url ?? "";
   const LOGO_FB = `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">${LOGOS.facebook}</svg>`;
-  // Flash déclenché à la main par l'équipe (onglet « direct » du tableau Google, lu par plus.js) :
+  // Flash déclenché à la main par l'équipe (ligne « DIRECT … » de l'onglet annonces, lue par plus.js) :
   // { lien, titre, date: "AAAA-MM-JJ" | "", fin: "21h00" | "" }. Il passe avant le flash du programme.
   let flashManuel = null;
   function manuelActif() {
