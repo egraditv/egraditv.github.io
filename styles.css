@@ -178,6 +178,12 @@ main { max-width: 1180px; margin: 0 auto; padding: 0 16px 24px; }
   box-shadow: 0 0 0 0 rgba(255, 255, 255, .7); animation: flash-pouls 1.6s infinite;
 }
 .flash-bouton .point { background: var(--rouge); }
+.flash-culte { cursor: pointer; }
+.flash-boutons { flex: none; display: flex; flex-direction: column; gap: 10px; }
+.flash-bouton { text-decoration: none; justify-content: center; }
+.flash-bouton.flash-facebook { background: #1877f2; color: #fff; font-size: 16px; padding: 12px 22px; animation: none; box-shadow: 0 4px 14px rgba(0, 0, 0, .25); }
+.flash-bouton.flash-facebook path { fill: #fff; }
+.bouton.bouton-facebook { display: inline-flex; align-items: center; gap: 8px; background: #1877f2; border-color: #1877f2; color: #fff; }
 /* moins de 30 min avant le culte : le bandeau pulse plus fort */
 .flash-culte.imminent { animation: flash-entree .6s cubic-bezier(.2, .9, .3, 1.3) both, flash-fond 3s linear infinite, flash-battement 1.4s ease-in-out infinite; }
 /* culte en cours */
@@ -195,6 +201,7 @@ main { max-width: 1180px; margin: 0 auto; padding: 0 16px 24px; }
   .flash-culte { padding: 18px 18px; gap: 12px; }
   .flash-titre { font-size: 24px; }
   .flash-infos { font-size: 16px; }
+  .flash-boutons { width: 100%; }
   .flash-bouton { width: 100%; justify-content: center; }
 }
 @media (prefers-reduced-motion: reduce) {

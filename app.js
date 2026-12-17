@@ -471,6 +471,10 @@
       .filter((c) => c.ecart > -dureeCulte(c.p.heure)) // terminé à l'heure de fin
       .sort((a, b) => a.debut - b.debut);
   }
+  // Le direct passe aussi sur la page Facebook de l'Apôtre : on ne peut pas savoir s'il y est en ce moment,
+  // donc le bouton Facebook est proposé à côté du direct de l'application, aux heures des cultes.
+  const FACEBOOK_DIRECT = C.facebookDirect ?? (C.ailleurs || []).find((a) => /facebook\.com/.test(a.url || ""))?.url ?? "";
+  const LOGO_FB = `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">${LOGOS.facebook}</svg>`;
   function afficherFlash() {
     const el = $("#flash-culte");
     const c = cultesDuJour()[0];
@@ -484,7 +488,7 @@
       quand = `<span class="flash-etat">${tr("flash_commence")} <strong class="compte">${reste}</strong></span>`;
     }
     el.className = "flash-culte" + (live ? " en-direct" : c.ecart < 30 * 60000 ? " imminent" : "");
-    el.setAttribute("aria-label", `${tr("flash_tag")} : ${c.p.titre}, ${c.p.heure}. ${tr("flash_suivre")}`);
+    el.setAttribute("aria-label", `${tr("flash_tag")} : ${c.p.titre}, ${c.p.heure}`);
     el.innerHTML = `
       <span class="flash-eclat" aria-hidden="true"></span>
       <span class="flash-tag"><span class="flash-eclair" aria-hidden="true">⚡</span> ${tr("flash_tag")}</span>
@@ -493,9 +497,16 @@
         <span class="flash-infos">${tr("flash_aujourdhui")} ${esc(c.p.heure)} · ${quand}</span>
         <span class="flash-appel">👉 ${live ? tr("flash_rejoindre") : tr("flash_suivre")}</span>
       </span>
-      <span class="flash-bouton"><span class="point"></span> ${tr("flash_bouton")}</span>`;
+      <span class="flash-boutons">
+        <a class="flash-bouton" href="#direct"><span class="point"></span> ${tr("flash_bouton")}</a>
+        ${FACEBOOK_DIRECT ? `<a class="flash-bouton flash-facebook" href="${esc(FACEBOOK_DIRECT)}" target="_blank" rel="noopener" aria-label="${tr("flash_aussi_fb")} — ${tr("flash_facebook")}">${LOGO_FB} ${tr("flash_facebook")}</a>` : ""}
+      </span>`;
     el.hidden = false;
   }
+  // Tout le bandeau ouvre le direct de l'application, sauf le bouton Facebook (lien à part)
+  $("#flash-culte").addEventListener("click", (e) => {
+    if (!e.target.closest("a")) location.hash = "#direct";
+  });
   afficherFlash();
   setInterval(afficherFlash, 20000);
 
@@ -588,6 +599,7 @@
         <p class="hd-compte">${quand}</p>` : ""}
         <div class="hd-actions">
           ${dernier ? `<button class="bouton principal" type="button" data-hd="revoir">${tr("hd_revoir")}</button>` : ""}
+          ${FACEBOOK_DIRECT ? `<a class="bouton bouton-facebook" href="${esc(FACEBOOK_DIRECT)}" target="_blank" rel="noopener">${LOGO_FB} ${tr("flash_facebook")}</a>` : ""}
           <button class="bouton" type="button" data-hd="rappel">${tr("hd_rappel")}</button>
         </div>`;
     };

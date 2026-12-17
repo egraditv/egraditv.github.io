@@ -78,6 +78,10 @@ window.EGRADI = {
     { nom: "Bleu OTT (Bleusat)", detail: "Cherchez la chaîne « EGRADI » dans l'application Bleu OTT", url: "https://play.google.com/store/apps/details?id=net.bleuint", android: "net.bleuint" },
   ],
 
+  // Directs Facebook : bouton « Regarder sur Facebook » dans le flash « culte du jour » de l'accueil
+  // et sur la page Direct. Mettre "" pour le cacher.
+  facebookDirect: "https://www.facebook.com/MWIMPE/live_videos",
+
   // Bouton « Regarder sur Bleu OTT » de la page Direct : ouvre l'application Bleusat ott international
   // sur Android (ou sa page Play Store si elle n'est pas installée). Mettre null pour cacher le bouton.
   bleuOtt: { android: "net.bleuint", playStore: "https://play.google.com/store/apps/details?id=net.bleuint" },
