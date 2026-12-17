@@ -3,13 +3,18 @@
 - Sans argument : programme les notifications des cultes du jour (lus dans config.js → programmes),
   30 minutes avant puis au début de chaque culte (heure de Kinshasa).
 - Avec la variable MESSAGE : envoie tout de suite une annonce spéciale (bouton « Run workflow » sur GitHub).
+- Avec l'argument --direct : regarde l'onglet « annonces » du tableau Google ; si une ligne
+  « DIRECT <lien> <titre> [JJ/MM/AAAA] [jusqu'à 21h00] » s'y trouve, envoie UNE fois
+  « 🔴 EN DIRECT sur Facebook : <titre> » (robot « Notification des directs », toutes les 5 minutes).
 
 L'App ID est lu dans config.js (notifications.onesignalAppId).
 La clé secrète va dans le dépôt GitHub (Settings → Secrets and variables → Actions) :
   ONESIGNAL_API_KEY  (la clé API de OneSignal, à garder secrète)
 Tant qu'elle manque, le script ne fait rien.
 """
+import csv
 import datetime as dt
+import io
 import json
 import os
 import pathlib
@@ -121,6 +126,64 @@ def lire_programmes():
     return [dict(zip(("jour", "titre", "heure"), m)) for m in motif.findall(bloc.group(1) if bloc else "")]
 
 
+def lire_ligne_direct(texte):
+    """Même lecture que plus.js : DIRECT <lien> <titre> [JJ/MM/AAAA] [jusqu'à 21h00]."""
+    reste = re.sub(r"^direct\s*:?\s*", "", texte, flags=re.I)
+    m = re.search(r"https://\S+", reste, re.I)
+    lien = m.group(0) if m else ""
+    reste = reste.replace(lien, " ")
+    fin = ""
+    m = re.search(r"(?:jusqu['’]?\s*(?:à|a)|fin\s*:?)\s*(\d{1,2})\s*[h:]\s*(\d{0,2})", reste, re.I)
+    if m:
+        fin = (int(m[1]), int(m[2] or 0))
+        reste = reste[:m.start()] + " " + reste[m.end():]
+    date = ""
+    m = re.search(r"\b(\d{1,2})[/.-](\d{1,2})[/.-](20\d{2})\b", reste)
+    if m:
+        date = f"{m[3]}-{int(m[2]):02d}-{int(m[1]):02d}"
+        reste = reste[:m.start()] + " " + reste[m.end():]
+    titre = re.sub(r"^[\s:·|–-]+|[\s:·|–-]+$", "", re.sub(r"\s+", " ", reste))
+    return {"lien": lien, "titre": titre, "date": date, "fin": fin}
+
+
+def notifier_direct():
+    """Robot des directs : une notification par ligne DIRECT et par jour (clé d'unicité OneSignal)."""
+    config = pathlib.Path(__file__).with_name("config.js").read_text(encoding="utf-8")
+    m = re.search(r'\n\s*annonces:\s*"([^"]+)"', config)
+    if not m:
+        print("Pas d'onglet « annonces » dans config.js : rien à faire.")
+        return 0
+    try:
+        with urllib.request.urlopen(m[1], timeout=30) as r:
+            texte = r.read().decode("utf-8", "replace")
+    except Exception as e:  # réseau ou Google indisponible : on réessaiera dans 5 minutes
+        print(f"Onglet annonces illisible pour l'instant : {e}")
+        return 0
+    lignes = [" ".join(x.strip() for x in l if x.strip()) for l in csv.reader(io.StringIO(texte))]
+    ligne = next((l for l in lignes if re.match(r"direct\b", l, re.I) and re.search(r"https://", l, re.I)), None)
+    if not ligne:
+        print("Pas de ligne DIRECT dans l'onglet annonces : pas de notification.")
+        return 0
+    d = lire_ligne_direct(ligne)
+    maintenant = dt.datetime.now(KINSHASA)
+    if d["date"] and d["date"] != f"{maintenant:%Y-%m-%d}":
+        print(f"Ligne DIRECT prévue pour le {d['date']} : pas aujourd'hui.")
+        return 0
+    if d["fin"] and (maintenant.hour, maintenant.minute) >= d["fin"]:
+        print("Ligne DIRECT : l'heure de fin est passée.")
+        return 0
+    sur_fb = bool(re.search(r"facebook\.com|fb\.watch", d["lien"], re.I))
+    titre = f"🔴 EN DIRECT sur Facebook : {d['titre']}" if sur_fb and d["titre"] else (
+        "🔴 EN DIRECT sur Facebook" if sur_fb else f"🔴 EN DIRECT : {d['titre'] or 'EGRADI TV'}")
+    message = "Le direct a commencé ! Touchez pour le rejoindre sur EGRADI TV."
+    if os.environ.get("SIMULER", "").strip().lower() in ("true", "1", "oui"):
+        print(f"SIMULATION (rien n'est envoyé) : « {titre} » — {message}")
+        return 0
+    # Même ligne, même jour → même clé : OneSignal n'envoie qu'une seule fois, même si le robot tourne toutes les 5 min.
+    cle = f"direct-{maintenant:%Y-%m-%d}-{ligne.strip().lower()}"
+    return 0 if envoyer(titre, message, SITE + "#accueil", cle_unique=cle) else 1
+
+
 def main():
     if not APP_ID or not CLE:
         print("Notifications pas encore activées : ajoutez ONESIGNAL_APP_ID et ONESIGNAL_API_KEY dans les réglages du dépôt.")
@@ -128,6 +191,9 @@ def main():
 
     if os.environ.get("VERIFIER", "").strip().lower() in ("true", "1", "oui"):
         return verifier_cle()
+
+    if "--direct" in sys.argv:
+        return notifier_direct()
 
     message = os.environ.get("MESSAGE", "").strip()
     if message:

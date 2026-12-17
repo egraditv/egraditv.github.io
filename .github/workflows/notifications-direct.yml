@@ -1,0 +1,37 @@
+# Notification « 🔴 EN DIRECT sur Facebook » quand l'équipe ajoute une ligne
+# « DIRECT <lien> <titre> » dans l'onglet annonces du tableau Google.
+# Le robot regarde toutes les 5 minutes (GitHub peut prendre un peu de retard) ;
+# chaque ligne DIRECT n'envoie qu'UNE notification par jour.
+name: Notification des directs
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+    inputs:
+      simuler:
+        description: "Seulement afficher ce qui serait envoyé (rien n'est envoyé)"
+        type: boolean
+        required: false
+        default: true
+
+concurrency:
+  group: notification-direct
+  cancel-in-progress: false
+
+jobs:
+  direct:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            notifier_cultes.py
+            config.js
+          sparse-checkout-cone-mode: false
+      - run: python3 notifier_cultes.py --direct
+        env:
+          ONESIGNAL_APP_ID: ${{ vars.ONESIGNAL_APP_ID || secrets.ONESIGNAL_APP_ID }}
+          ONESIGNAL_API_KEY: ${{ secrets.ONESIGNAL_API_KEY }}
+          SIMULER: ${{ github.event.inputs.simuler }}
