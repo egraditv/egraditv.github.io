@@ -2,7 +2,7 @@
 window.EGRADI_VIDEOS = [
  {
   "id": "68Kd5Ha_Qz4",
-  "titre": "« Kasumbalesa bénie par l'Apôtre AUGUSTIN MWIMPE»",
+  "titre": "VENDREDI PROPHETIQUE, Le 18 Décembre 2026 AVEC: l'HOMME DE DIEU APOTRE AUGUSTIN MWIMPE.",
   "date": "2026-12-17",
   "description": "WELCOME TO DIVINE GRACE CHURCH – HEADQUARTERS\nLED BY APOSTLE AUGUSTIN MWIMPE MOTO KANDA NA NZAMBE\n\nBienvenue à l’Église Grâce Divine – Direction Générale !\nLa grande famille de l’Église Grâce Divine – Direction Générale, dirigée par L’Apôtre Augustin Mwimpe Moto Kanda na Nzambe, vous ouvre grandement ses portes.\nNous avons la joie de vous inviter à vivre avec nous des moments intenses de prière, d"
  },
