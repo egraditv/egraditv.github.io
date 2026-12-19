@@ -1,12 +1,6 @@
 // Généré par actualiser_videos.py — ne pas modifier à la main.
 window.EGRADI_VIDEOS = [
  {
-  "id": "68Kd5Ha_Qz4",
-  "titre": "VENDREDI PROPHETIQUE, Le 18 Décembre 2026 AVEC: l'HOMME DE DIEU APOTRE AUGUSTIN MWIMPE.",
-  "date": "2026-12-17",
-  "description": "WELCOME TO DIVINE GRACE CHURCH – HEADQUARTERS\nLED BY APOSTLE AUGUSTIN MWIMPE MOTO KANDA NA NZAMBE\n\nBienvenue à l’Église Grâce Divine – Direction Générale !\nLa grande famille de l’Église Grâce Divine – Direction Générale, dirigée par L’Apôtre Augustin Mwimpe Moto Kanda na Nzambe, vous ouvre grandement ses portes.\nNous avons la joie de vous inviter à vivre avec nous des moments intenses de prière, d"
- },
- {
   "id": "aGOpzU0RhUI",
   "titre": "« Kasumbalesa bénie par l'Apôtre AUGUSTIN MWIMPE»",
   "date": "2026-12-16",
@@ -93,8 +87,8 @@ window.EGRADI_VIDEOS = [
  {
   "id": "zDsVBg2lcTc",
   "titre": "Direct: CULTE D'ENSEIGNEMENT, Le 25.11.2026 AVEC: L'HOMME DE DIEU APOTRE AUGUSTIN MWIMPE.",
-  "date": "2026-11-25",
-  "description": ""
+  "date": "2026-11-26",
+  "description": "WELCOME TO DIVINE GRACE CHURCH – HEADQUARTERS\nLED BY APOSTLE AUGUSTIN MWIMPE MOTO KANDA NA NZAMBE\n\nBienvenue à l’Église Grâce Divine – Direction Générale !\nLa grande famille de l’Église Grâce Divine – Direction Générale, dirigée par L’Apôtre Augustin Mwimpe Moto Kanda na Nzambe, vous ouvre grandement ses portes.\nNous avons la joie de vous inviter à vivre avec nous des moments intenses de prière, d"
  },
  {
   "id": "YC1-dNMc3gk",
@@ -605,6 +599,12 @@ window.EGRADI_VIDEOS = [
   "titre": "LA RECOMMANDATION DE DIEU DE MWIMPE, THEME: COUPER LES RACINES DIABOLIQUE Le 11 septembre 2026",
   "date": "2026-09-11",
   "description": ""
+ },
+ {
+  "id": "68Kd5Ha_Qz4",
+  "titre": "VENDREDI PROPHETIQUE, Le 18 Décembre 2026 AVEC: l'HOMME DE DIEU APOTRE AUGUSTIN MWIMPE.",
+  "date": "2026-12-17",
+  "description": "WELCOME TO DIVINE GRACE CHURCH – HEADQUARTERS\nLED BY APOSTLE AUGUSTIN MWIMPE MOTO KANDA NA NZAMBE\n\nBienvenue à l’Église Grâce Divine – Direction Générale !\nLa grande famille de l’Église Grâce Divine – Direction Générale, dirigée par L’Apôtre Augustin Mwimpe Moto Kanda na Nzambe, vous ouvre grandement ses portes.\nNous avons la joie de vous inviter à vivre avec nous des moments intenses de prière, d"
  },
  {
   "id": "Y85kix3YWkQ",
