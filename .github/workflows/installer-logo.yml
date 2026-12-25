@@ -1,0 +1,23 @@
+name: Installer le logo anime
+on:
+  push:
+    branches: [main]
+    paths:
+      - egradi-tv-logo-anime.zip
+      - .github/workflows/installer-logo.yml
+permissions:
+  contents: write
+jobs:
+  installer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          test -f egradi-tv-logo-anime.zip || exit 0
+          unzip -o egradi-tv-logo-anime.zip
+          rm egradi-tv-logo-anime.zip
+          git config user.name "EGRADI TV (robot)"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -m "Logo anime et ameliorations"
+          git push
