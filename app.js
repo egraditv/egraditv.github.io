@@ -882,7 +882,7 @@
       const derniere = VIDEOS.find((v) => correspond(v.titre, p.mot));
       return `<li class="${p.jour === aujourdhui ? "aujourdhui" : ""}">
         <span class="jour">${esc(p.jour)}${p.jour === aujourdhui ? " · " + tr("auj") : ""}</span>
-        <span><span class="titre">${esc(p.titre)}</span><span class="heure">${esc(p.heure)}</span>${p.lieu ? `<span class="lieu">📍 ${esc(p.lieu)}</span>` : ""}</span>
+        <span><span class="titre">${esc(p.titre).replace(/« /g, "«\u00a0").replace(/ »/g, "\u00a0»")}</span><span class="heure">${esc(p.heure)}</span>${p.lieu ? `<span class="lieu">📍 ${esc(p.lieu)}</span>` : ""}</span>
         ${derniere ? `<a class="revoir" href="#" data-id="${derniere.id}">${tr("revoir_dernier")}</a>` : "<span></span>"}
       </li>`;
     })
@@ -1025,6 +1025,22 @@
     $("#installer").hidden = true;
   });
 
+  // ---------- Image qui ne se charge pas (réseau faible) : le logo la remplace au lieu d'une image cassée ----------
+  document.addEventListener("error", (e) => {
+    const img = e.target;
+    if (img.tagName !== "IMG" || img.dataset.secours || !/ytimg|googleusercontent/.test(img.src)) return;
+    img.dataset.secours = "1";
+    img.classList.add("image-secours");
+    img.src = "logo-badge.png";
+  }, true);
+  // Images déjà en échec avant l'écouteur ci-dessus
+  document.querySelectorAll("img").forEach((img) => { if (img.src && img.complete && !img.naturalWidth) img.dispatchEvent(new Event("error")); });
+
+  // ---------- Bouton « Retour en haut » sur les longues pages ----------
+  const hautPage = $("#haut-page");
+  window.addEventListener("scroll", () => { hautPage.hidden = window.scrollY < 1200; }, { passive: true });
+  hautPage.addEventListener("click", () => window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
+
   // ---------- Fin de l'écran de démarrage ----------
   // « ?sans-intro » dans l'adresse : pas d'écran de démarrage (captures d'écran de la notice et de la vidéo)
   if (new URLSearchParams(location.search).has("sans-intro")) {
@@ -1033,9 +1049,12 @@
     d.classList.add("fini");
     document.querySelectorAll(".vue").forEach((v) => (v.style.animation = "none"));
   }
+  // Durée du logo animé ; un appui sur l'écran le passe. Plus court si le téléphone demande moins d'animations.
+  const dureeIntro = matchMedia("(prefers-reduced-motion: reduce)").matches ? 900 : 3000;
+  $("#demarrage").addEventListener("click", () => $("#demarrage").classList.add("fini"));
   const debut = performance.now();
   window.addEventListener("load", () =>
-    setTimeout(() => $("#demarrage").classList.add("fini"), Math.max(0, 900 - (performance.now() - debut)))
+    setTimeout(() => $("#demarrage").classList.add("fini"), Math.max(0, dureeIntro - (performance.now() - debut)))
   );
-  setTimeout(() => $("#demarrage").classList.add("fini"), 4000); // sécurité si une image tarde
+  setTimeout(() => $("#demarrage").classList.add("fini"), 5000); // sécurité si une image tarde
 })();

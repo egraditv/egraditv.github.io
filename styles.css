@@ -894,3 +894,61 @@ html.anime [data-anime].vu { animation: revele .75s var(--ease) var(--retard, 0m
   .bouton.principal::after { display: none; }
   .video:hover .miniature img { transform: none; }
 }
+
+/* ---------- Logo animé EGRADI TV (écran de démarrage et accueil) ---------- */
+.demarrage, [data-theme="clair"] .demarrage { background: #000; }
+.demarrage .eg-ident { width: min(62vw, 48vh, 420px); height: auto; margin-bottom: 14px; }
+.eg-ident.hero-logo { display: inline-block; }
+.eg-ident{display:block;overflow:visible}
+.eg-sw{fill:none;stroke:#fff;stroke-width:270;stroke-dasharray:100 300;animation:eg-sweep 10s infinite both}
+.eg-sw-white{animation-delay:.14s}.eg-sw-blue{animation-delay:.28s}
+@keyframes eg-sweep{0%,1%{stroke-dashoffset:100;animation-timing-function:cubic-bezier(.3,.05,.15,1)}11%,86%{stroke-dashoffset:0;animation-timing-function:cubic-bezier(.7,0,.8,.4)}93%,100%{stroke-dashoffset:-101}}
+.eg-e{transform-origin:530px 420px;animation:eg-e-in .85s .5s cubic-bezier(.2,1.25,.35,1) both}
+@keyframes eg-e-in{from{opacity:0;transform:scale(.35) rotate(-110deg)}35%{opacity:1}}
+.eg-sph{transform-origin:530px 349.4px;animation:eg-sph-in .6s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes eg-sph-in{from{opacity:0;transform:scale(0)}}
+.eg-ring{fill:none;stroke:#00aeef;stroke-width:9;transform-origin:530px 349.4px;opacity:0;animation:eg-ring .9s .25s ease-out}
+@keyframes eg-ring{from{opacity:.9;transform:scale(.8)}to{opacity:0;transform:scale(4.4)}}
+.eg-lt{animation:eg-lt-in .55s calc(1.05s + var(--i)*.06s) cubic-bezier(.2,1.2,.35,1) both}
+@keyframes eg-lt-in{from{opacity:0;transform:translateY(60px)}}
+.eg-shine{animation:eg-shine 5s 1.7s infinite both}
+@keyframes eg-shine{from{transform:translateX(-160px) skewX(-18deg)}26%,to{transform:translateX(1400px) skewX(-18deg)}}
+@media(prefers-reduced-motion:reduce){.eg-ident *{animation:none!important}.eg-shine,.eg-ring{display:none}.eg-sw{stroke-dashoffset:0}}
+
+/* ---------- Améliorations du 25/12/2026 ---------- */
+/* Téléphone : le nom « EGRADI TV » en entier et des boutons plus faciles à toucher
+   (le Direct reste dans la barre du bas) */
+@media (max-width: 460px) {
+  .entete-actions .pastille-direct { display: none; }
+  .icone-bouton, .langue { height: 40px; }
+  .icone-bouton { width: 40px; }
+  .langue { padding: 0 6px; font-size: 13px; }
+  .marque { min-height: 44px; }
+  .marque .logo { width: 38px; height: 38px; }
+}
+/* Tablettes et petits ordinateurs : le nom de la chaîne n'est plus coupé */
+@media (min-width: 960px) and (max-width: 1240px) {
+  .marque { flex: none; }
+  .marque-texte small { display: none; }
+  .barre-nav a { padding: 9px 9px; gap: 6px; font-size: 14px; }
+}
+/* Accès rapides : une seule ligne */
+@media (max-width: 520px) {
+  .tuiles { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .tuiles .tuile { padding: 12px 4px; font-size: 12px; line-height: 1.25; }
+}
+@media (max-width: 350px) { .tuiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Liens plus faciles à toucher */
+.voir-tout, .programmes .revoir { display: inline-flex; align-items: center; min-height: 44px; }
+.programmes .revoir { margin-bottom: -10px; }
+/* Image de secours */
+.miniature img.image-secours { object-fit: contain; padding: 9% 0; opacity: .5; }
+/* Raccourcis en bas de chaque page */
+.pied-raccourcis { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 22px; }
+.pied-raccourcis .bouton { min-height: 44px; }
+/* Retour en haut */
+.haut-page {
+  position: fixed; right: 14px; bottom: calc(80px + env(safe-area-inset-bottom)); z-index: 15; width: 46px; height: 46px;
+  border: 1px solid var(--ligne); border-radius: 50%; background: var(--carte-2); color: var(--texte); font-size: 22px; cursor: pointer; box-shadow: var(--ombre);
+}
+@media (min-width: 960px) { .haut-page { bottom: 24px; } }
