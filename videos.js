@@ -1,6 +1,18 @@
 // Généré par actualiser_videos.py — ne pas modifier à la main.
 window.EGRADI_VIDEOS = [
  {
+  "id": "utN3INmMsQg",
+  "titre": "ACCUEIL TRIOMPHAL DE L'APÔTRE AUGUSTIN MWIMPE  EN ZAMBIE PAR LE BISHOP JOHN GENERAL",
+  "date": "2026-12-27",
+  "description": "🔥 ACCUEIL TRIOMPHAL DE L'APÔTRE AUGUSTIN MWIMPE « MOTO KANDA NA NZAMBE » EN ZAMBIE ! 🇨🇩🇿🇲\nRevivez en images les moments forts de l'arrivée de l'homme de Dieu, l'Apôtre Augustin Mwimpe « Moto Kanda na Nzambe », visionnaire de l'Église Grâce Divine, accueilli avec ferveur et honneur par le Bishop John General dès sa descente en Zambie.\nUne mission apostolique placée sous le signe du réveil spirituel"
+ },
+ {
+  "id": "Rj_QPuJ1Kc8",
+  "titre": "YEPOWA LIVE CULTE ZAMBIE AVEC APOTRE AUGUSTIN MWIMPE",
+  "date": "2026-12-27",
+  "description": "YEPOWA LIVE CULTE ZAMBIE AVEC APOTRE AUGUSTIN MWIMPE\n#APOTRE AUGUSTIN MWIMPE\n#EGRADI KINSHASA"
+ },
+ {
   "id": "TnVJXKK4bvk",
   "titre": "BIENVENU DANS NOTRE CULTE DOMINICAL, Le 27.12.2026 AVEC: l'HOMME DE DIEU APOTRE AUGUSTIN MWIMPE.",
   "date": "2026-12-27",
@@ -81,14 +93,14 @@ window.EGRADI_VIDEOS = [
  {
   "id": "goXSUovuNFE",
   "titre": "BIENVENUE À NOTRE CULTE  VENDREDI PROPHETIQUE  04.12.2026/AVEC L'HOMME DIEU APOTRE  AUGUSTIN MWIMPE",
-  "date": "2026-12-05",
-  "description": "WELCOME TO DIVINE GRACE CHURCH – HEADQUARTERS\nLED BY APOSTLE AUGUSTIN MWIMPE MOTO KANDA NA NZAMBE\n\nBienvenue à l’Église Grâce Divine – Direction Générale !\nLa grande famille de l’Église Grâce Divine – Direction Générale, dirigée par L’Apôtre Augustin Mwimpe Moto Kanda na Nzambe, vous ouvre grandement ses portes.\nNous avons la joie de vous inviter à vivre avec nous des moments intenses de prière, d"
+  "date": "2026-12-04",
+  "description": ""
  },
  {
   "id": "-xtPILhU3Nc",
   "titre": "BIENVENUE À NOTRE CULTE  VENDREDI PROPHETIQUE  04.12.2026/AVEC L'HOMME DIEU APOTRE  AUGUSTIN MWIMPE",
-  "date": "2026-12-05",
-  "description": "WELCOME TO DIVINE GRACE CHURCH – HEADQUARTERS\nLED BY APOSTLE AUGUSTIN MWIMPE MOTO KANDA NA NZAMBE\n\nBienvenue à l’Église Grâce Divine – Direction Générale !\nLa grande famille de l’Église Grâce Divine – Direction Générale, dirigée par L’Apôtre Augustin Mwimpe Moto Kanda na Nzambe, vous ouvre grandement ses portes.\nNous avons la joie de vous inviter à vivre avec nous des moments intenses de prière, d"
+  "date": "2026-12-04",
+  "description": ""
  },
  {
   "id": "q3GbNqpdDIA",
