@@ -952,3 +952,67 @@ html.anime [data-anime].vu { animation: revele .75s var(--ease) var(--retard, 0m
   border: 1px solid var(--ligne); border-radius: 50%; background: var(--carte-2); color: var(--texte); font-size: 22px; cursor: pointer; box-shadow: var(--ombre);
 }
 @media (min-width: 960px) { .haut-page { bottom: 24px; } }
+
+/* ---------- Finitions du 27/12/2026 (couleurs de la chaîne inchangées) ---------- */
+/* Un culte en plusieurs parties : boutons « Partie 1 · 2 · 3 » sous la vidéo */
+.fenetre-parties { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 16px 0; }
+.fenetre-parties button {
+  min-height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--ligne); background: var(--carte-2);
+  color: var(--texte); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+  transition: background .2s, border-color .2s, transform .25s var(--ease);
+}
+.fenetre-parties button:hover { border-color: var(--bleu); transform: translateY(-1px); }
+.fenetre-parties button[aria-current="true"] { background: var(--degrade); border-color: transparent; color: #fff; cursor: default; box-shadow: 0 6px 18px rgba(227, 6, 19, .3); }
+
+/* En-tête : relief quand on descend, fil de progression lumineux sous le trait dégradé */
+.entete { transition: box-shadow .35s var(--ease), background .35s; }
+.entete.defile { box-shadow: 0 10px 30px rgba(0, 0, 0, .45); }
+.fil-progression {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; height: 2px; pointer-events: none;
+  transform: scaleX(0); transform-origin: left;
+  background: linear-gradient(90deg, #fff, #ffd6d6 60%, #bfe6ff); box-shadow: 0 0 10px rgba(255, 255, 255, .7), 0 0 18px rgba(30, 155, 224, .6);
+}
+[data-theme="clair"] .entete.defile { box-shadow: 0 8px 24px rgba(10, 16, 34, .12); }
+
+/* Miniatures : reflet de chargement aux couleurs de la chaîne, puis apparition en fondu */
+.miniature { background: linear-gradient(110deg, var(--carte-2) 30%, rgba(30, 155, 224, .16) 45%, rgba(227, 6, 19, .12) 55%, var(--carte-2) 70%) 0 0 / 250% 100%; animation: chargement 1.6s linear infinite; }
+html.fondu-images .miniature img { opacity: 0; transition: opacity .6s var(--ease), transform .7s var(--ease); }
+html.fondu-images .miniature img.charge { opacity: 1; }
+.miniature:has(img.charge) { animation: none; }
+@keyframes chargement { to { background-position: -250% 0; } }
+
+/* Onde au toucher (boutons, cartes vidéo, accès rapides) */
+.video, .tuile { position: relative; overflow: hidden; isolation: isolate; }
+.onde-toucher {
+  position: absolute; z-index: 0; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 255, 255, .28) 0%, rgba(255, 255, 255, .12) 40%, transparent 70%);
+  transform: scale(0); animation: onde-toucher .65s var(--ease) forwards;
+}
+.bouton .onde-toucher { z-index: -1; }
+[data-theme="clair"] .video .onde-toucher, [data-theme="clair"] .tuile .onde-toucher { background: radial-gradient(circle, rgba(30, 155, 224, .22), transparent 70%); }
+@keyframes onde-toucher { to { transform: scale(1); opacity: 0; } }
+
+/* Titres de section : la barre dégradée se dessine quand le bloc apparaît */
+html.anime .titre-ligne.vu .titre-section::before, html.anime .vu > .titre-section::before { animation: barre-titre .7s var(--ease) .2s backwards; }
+@keyframes barre-titre { from { transform: scaleY(0); opacity: 0; } }
+
+/* Cartes vidéo : liseré dégradé au survol, icône lecture plus douce */
+.video::after {
+  content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: var(--degrade); opacity: 0; transition: opacity .35s var(--ease);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+}
+.video:hover::after, .video:focus-visible::after { opacity: 1; }
+.miniature::after { z-index: 1; box-shadow: 0 8px 24px rgba(227, 6, 19, .45); transition: opacity .3s var(--ease), transform .4s var(--ease); }
+
+/* Fenêtre vidéo : ouverture en douceur */
+.fenetre-video[open]:not(.mini) { animation: fenetre-entree .45s var(--ease); }
+.fenetre-video[open]:not(.mini)::backdrop { animation: voile-entree .45s ease; }
+@keyframes fenetre-entree { from { opacity: 0; transform: translateY(24px) scale(.97); } }
+@keyframes voile-entree { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .miniature, .onde-toucher, html.anime .titre-ligne.vu .titre-section::before, html.anime .vu > .titre-section::before,
+  .fenetre-video[open], .fenetre-video[open]::backdrop { animation: none; }
+  .onde-toucher { display: none; }
+}

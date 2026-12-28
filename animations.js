@@ -32,6 +32,53 @@
     }
   }
   suivre(racine);
+
+  // ---------- Finitions (décembre 2026) : toutes aux couleurs de la chaîne ----------
+  // 1. En-tête : ombre quand on descend, et fil de progression de lecture de la page sous le trait dégradé
+  const entete = document.querySelector(".entete");
+  const fil = document.createElement("span");
+  fil.className = "fil-progression";
+  fil.setAttribute("aria-hidden", "true");
+  entete?.append(fil);
+  let attente = false;
+  function majDefilement() {
+    attente = false;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    entete?.classList.toggle("defile", scrollY > 8);
+    fil.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`;
+  }
+  addEventListener("scroll", () => { if (!attente) { attente = true; requestAnimationFrame(majDefilement); } }, { passive: true });
+  majDefilement();
+
+  // 2. Miniatures : reflet de chargement, puis l'image apparaît en fondu (jamais d'image cachée plus de 4 s)
+  function montrer(img) { img.classList.add("charge"); }
+  function suivreImage(img) {
+    if (img.dataset.fondu) return;
+    img.dataset.fondu = "1";
+    if (img.complete && img.naturalWidth) return montrer(img);
+    img.addEventListener("load", () => montrer(img));
+    img.addEventListener("error", () => setTimeout(() => montrer(img), 50));
+    setTimeout(() => montrer(img), 4000);
+  }
+  document.documentElement.classList.add("fondu-images");
+  const images = (zone) => (zone.matches?.(".miniature img") ? [zone] : [...(zone.querySelectorAll?.(".miniature img") || [])]);
+  images(racine).forEach(suivreImage);
+  new MutationObserver((changements) => {
+    for (const c of changements) for (const n of c.addedNodes) if (n.nodeType === 1) images(n).forEach(suivreImage);
+  }).observe(document.body, { childList: true, subtree: true });
+
+  // 3. Onde au toucher sur les boutons, cartes et tuiles
+  document.addEventListener("pointerdown", (e) => {
+    const cible = e.target.closest(".bouton, .video, .tuile");
+    if (!cible || e.button > 0) return;
+    const r = cible.getBoundingClientRect();
+    const taille = Math.max(r.width, r.height) * 2.2;
+    const onde = document.createElement("span");
+    onde.className = "onde-toucher";
+    onde.style.cssText = `width:${taille}px;height:${taille}px;left:${e.clientX - r.left - taille / 2}px;top:${e.clientY - r.top - taille / 2}px`;
+    cible.append(onde);
+    onde.addEventListener("animationend", () => onde.remove());
+  }, { passive: true });
   // les listes (vidéos, programme…) sont remplies plus tard par app.js
   new MutationObserver((changements) => {
     for (const c of changements) for (const n of c.addedNodes) if (n.nodeType === 1) suivre(n);

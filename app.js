@@ -39,20 +39,28 @@
     temoignage: "témoignage", temoignages: "témoignages", reveil: "réveil", annee: "année", dieu: "Dieu", jesus: "Jésus", "jésus": "Jésus",
     christ: "Christ", seigneur: "Seigneur", esprit: "Esprit", apotre: "Apôtre", "apôtre": "Apôtre", augustin: "Augustin", mwimpe: "Mwimpe",
     egradi: "EGRADI", kinshasa: "Kinshasa", biyano: "Biyano", miracle: "Miracle", miracles: "Miracles", "brésil": "Brésil", bresil: "Brésil",
-    judas: "Judas", "noël": "Noël", noel: "Noël", "pâques": "Pâques", paques: "Pâques", "israël": "Israël", rdc: "RDC" };
+    judas: "Judas", zambie: "Zambie", congo: "Congo", lubumbashi: "Lubumbashi", kasumbalesa: "Kasumbalesa", bishop: "Bishop", john: "John", general: "General", "noël": "Noël", noel: "Noël", "pâques": "Pâques", paques: "Pâques", "israël": "Israël", rdc: "RDC" };
   const JOURS_RE = "(?:dimanche|lundi|mardi|mercredi|jeudi|vendredi|samedi)";
   const DATE_TITRE = new RegExp(String.raw`[\s,/|-]*(?:\b(?:le|du)\s*)?(?:${JOURS_RE}\s*)?\d{1,2}(?:[./-]\d{1,2}[./-]|\s+[a-zéû]+\s+)20\d{2}\b\.?`, "gi");
   const JOUR_FINAL = new RegExp(String.raw`[\s,/|-]+${JOURS_RE}$`, "i");
   function titrePropre(t) {
     let s = t.replace(/^Direct\s*:\s*/i, "").replace(/\s+/g, " ").trim();
-    s = s.replace(/^bienvenue\s+(?:à|a)\s+(?:notre|ce|la)\s+/i, "").replace(/^bienvenue\s+(?:au|aux)\s+/i, "");
+    s = s.replace(/^bienvenue?\s+(?:à|a|dans)\s+(?:notre|ce|la)\s+/i, "").replace(/^bienvenue\s+(?:au|aux)\s+/i, "");
     s = s.replace(/[\s,/|:-]*\b(?:avec|by|par)\b\s*:?\s*(?:l['’]?\s*)?(?:homme|serviteur|ap[oô]tre|ap\.).*$/i, "");
-    s = s.replace(/[\s,/|:-]*(?:l['’]?\s*)?(?:homme\s+(?:de\s+)?dieu\s+)?ap[oô]tre\s+augustin\s+mwimpe\.?.*$/i, "");
+    // Le nom de l'Apôtre n'est retiré que s'il termine le titre, et jamais s'il laisse une phrase coupée
+    // (« Accueil triomphal de l'Apôtre … en Zambie » ou « Kasumbalesa bénie par l'Apôtre » restent entiers).
+    const sansNom = s.replace(/[\s,/|:-]*(?:l['’]?\s*)?(?:homme\s+(?:de\s+)?dieu\s+)?ap[oô]tre\s+augustin\s+mwimpe[\s.»"!]*$/i, "");
+    if (!/\b(?:de|du|des|d|à|au|aux|par|pour|avec|chez|et|le|la|les|l)['’]?\s*$/i.test(sansNom)) s = sansNom;
     s = s.replace(DATE_TITRE, "").replace(JOUR_FINAL, "");
     s = s.replace(/^[\s,/|:.-]+|[\s,/|:.-]+$/g, "");
+    if (/^«/.test(s) && !/»/.test(s)) s = s.replace(/^«\s*/, "");
     const lettres = s.replace(/[^A-Za-zÀ-ÿ]/g, "");
     if (lettres && lettres.replace(/[^A-ZÀ-Þ]/g, "").length / lettres.length > 0.6) {
-      s = s.toLocaleLowerCase("fr").replace(/[\p{L}']+/gu, (m) => MOTS_TITRE[m] || m);
+      // « l'apôtre », « d'israël » : on corrige aussi le mot qui suit l'apostrophe
+      s = s.toLocaleLowerCase("fr").replace(/[\p{L}'’]+/gu, (m) => {
+        const p = m.match(/^(\p{L}{1,2}['’])(.+)$/u);
+        return p ? p[1] + (MOTS_TITRE[p[2]] || p[2]) : MOTS_TITRE[m] || m;
+      });
       s = s.replace(/\bjeudi Miracles?\b/g, (m) => "Jeudi " + m.slice(6));
       s = s.charAt(0).toLocaleUpperCase("fr") + s.slice(1);
     }
@@ -232,16 +240,23 @@
         <img loading="lazy" src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="">
         ${estDirect ? `<span class="etiquette direct">${tr("etiquette_direct")}</span>` : ""}
         ${recent ? `<span class="etiquette nouveau">${tr("etiquette_nouveau")}</span>` : ""}
-        ${v.partie ? `<span class="etiquette partie">${tr("partie")} ${v.partie}</span>` : ""}
+        ${v.groupe ? `<span class="etiquette partie">▶ ${v.groupe.length} ${tr("parties")}</span>` : v.partie ? `<span class="etiquette partie">${tr("partie")} ${v.partie}</span>` : ""}
         ${estFavori(v.id) ? `<span class="etoile" title="${tr("cat_maliste")}">★</span>` : ""}
         ${memo.pos[v.id] && memo.duree[v.id] ? `<span class="progression"><span style="width:${Math.min(100, Math.round((memo.pos[v.id] / memo.duree[v.id]) * 100))}%"></span></span>` : ""}
       </div>
       <div class="video-infos">
         <p class="video-titre" title="${esc(v.titre)}">${esc(titrePropre(v.titre))}</p>
-        <p class="video-date">${dateFr(dateVideo(v))}${v.partie ? ` · <strong>${tr("partie")} ${v.partie}</strong>` : ""}</p>
+        <p class="video-date">${dateFr(dateVideo(v))}${v.groupe ? ` · <strong>${v.groupe.length} ${tr("parties")}</strong>` : v.partie ? ` · <strong>${tr("partie")} ${v.partie}</strong>` : ""}</p>
       </div>`;
-    b.addEventListener("click", () => ouvrirVideo(v));
+    b.addEventListener("click", () => ouvrirVideo(v.groupe ? v.groupe[0] : v));
     return b;
+  }
+  // Un culte en plusieurs vidéos n'occupe qu'une carte : elle ouvre la Partie 1, les autres sont dans le lecteur.
+  const partiesDe = (v) => (v.partie ? parTitre[v.titre].slice().sort((a, b) => a.partie - b.partie) : [v]);
+  function regrouper(liste) {
+    const vus = new Set();
+    return liste.filter((v) => !v.partie || (!vus.has(v.titre) && vus.add(v.titre)))
+      .map((v) => (v.partie ? Object.assign(Object.create(v), { groupe: partiesDe(v) }) : v));
   }
   function remplir(conteneur, liste) {
     conteneur.replaceChildren(...liste.map(carte));
@@ -289,6 +304,17 @@
     const depart = departImpose > 0 ? departImpose : !depuisDebut && commencee(v.id) ? memo.pos[v.id] : 0;
     $("#fenetre-titre").textContent = titrePropre(v.titre) + (v.partie ? ` — ${tr("partie")} ${v.partie}` : "");
     $("#fenetre-date").textContent = dateFr(v.date);
+    // Boutons « Partie 1 · 2 · 3 » pour passer d'une partie à l'autre du même culte
+    const zoneParties = $("#fenetre-parties");
+    zoneParties.hidden = !v.partie;
+    zoneParties.replaceChildren(...(v.partie ? partiesDe(v) : []).map((p) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = `${tr("partie")} ${p.partie}`;
+      if (p.id === v.id) b.setAttribute("aria-current", "true");
+      else b.addEventListener("click", () => ouvrirVideo(p));
+      return b;
+    }));
     $("#depuis-debut").hidden = !depart;
     majBoutonListe();
     // Fond du mode audio : la miniature de la vidéo, floutée
@@ -425,7 +451,7 @@
   );
 
   // ---------- Accueil : prochain culte ----------
-  remplir($("#dernieres"), VIDEOS.slice(0, 6));
+  remplir($("#dernieres"), regrouper(VIDEOS).slice(0, 6));
   function majContinuer() {
     const liste = Object.keys(memo.pos)
       .filter(commencee)
@@ -846,7 +872,8 @@
     const mots = sansAccents($("#recherche").value).split(/\s+/).filter(Boolean);
     const texte = (v) => (v._cherche ||= sansAccents(`${v.titre} ${titrePropre(v.titre)}`));
     const source = categorie.favoris ? memo.favoris.map(videoDe).filter(Boolean) : VIDEOS;
-    const resultat = source.filter((v) => correspond(v.titre, categorie.mot) && mots.every((m) => texte(v).includes(m)));
+    const trouvees = source.filter((v) => correspond(v.titre, categorie.mot) && mots.every((m) => texte(v).includes(m)));
+    const resultat = categorie.favoris ? trouvees : regrouper(trouvees);
     remplir($("#liste-videos"), resultat.slice(0, nbAffichees));
     if (categorie.favoris && !resultat.length) $("#liste-videos").innerHTML = `<p class="vide">${tr("maliste_vide")}</p>`;
     $("#plus-videos").hidden = resultat.length <= nbAffichees;
@@ -871,7 +898,7 @@
   // Après une vidéo : barres de progression, étoiles et « Continuer à regarder » à jour
   function rafraichirListes() {
     majContinuer();
-    remplir($("#dernieres"), VIDEOS.slice(0, 6));
+    remplir($("#dernieres"), regrouper(VIDEOS).slice(0, 6));
     filtrer(true);
   }
 
