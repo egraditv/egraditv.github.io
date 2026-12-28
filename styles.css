@@ -1016,3 +1016,6 @@ html.anime .titre-ligne.vu .titre-section::before, html.anime .vu > .titre-secti
   .fenetre-video[open], .fenetre-video[open]::backdrop { animation: none; }
   .onde-toucher { display: none; }
 }
+
+/* Logos allégés (WebP avec PNG de secours) : le cadre <picture> ne change pas la mise en page */
+picture { display: contents; }
