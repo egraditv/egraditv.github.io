@@ -1,6 +1,24 @@
 // Généré par actualiser_videos.py — ne pas modifier à la main.
 window.EGRADI_VIDEOS = [
  {
+  "id": "lHCOMKIkGGI",
+  "titre": "UNE  SEMAINE DE PRIÈRE À L’ÉGLISE GRÂCE DIVINE !",
+  "date": "2026-12-28",
+  "description": "WELCOME TO DIVINE GRACE CHURCH – HEADQUARTERS\nLED BY APOSTLE AUGUSTIN MWIMPE MOTO KANDA NA NZAMBE\n\nBienvenue à l’Église Grâce Divine – Direction Générale !\nLa grande famille de l’Église Grâce Divine – Direction Générale, dirigée par L’Apôtre Augustin Mwimpe Moto Kanda na Nzambe, vous ouvre grandement ses portes.\nNous avons la joie de vous inviter à vivre avec nous des moments intenses de prière, d"
+ },
+ {
+  "id": "TnVJXKK4bvk",
+  "titre": "UNE  SEMAINE DE PRIÈRE À L’ÉGLISE GRÂCE DIVINE !",
+  "date": "2026-12-28",
+  "description": "WELCOME TO DIVINE GRACE CHURCH – HEADQUARTERS\nLED BY APOSTLE AUGUSTIN MWIMPE MOTO KANDA NA NZAMBE\n\nBienvenue à l’Église Grâce Divine – Direction Générale !\nLa grande famille de l’Église Grâce Divine – Direction Générale, dirigée par L’Apôtre Augustin Mwimpe Moto Kanda na Nzambe, vous ouvre grandement ses portes.\nNous avons la joie de vous inviter à vivre avec nous des moments intenses de prière, d"
+ },
+ {
+  "id": "MPOObya53Zw",
+  "titre": "BIENVENU DANS NOTRE CULTE DOMINICAL, Le 27.12.2026 AVEC: l'HOMME DE DIEU APOTRE AUGUSTIN MWIMPE.",
+  "date": "2026-12-28",
+  "description": "WELCOME TO DIVINE GRACE CHURCH – HEADQUARTERS\nLED BY APOSTLE AUGUSTIN MWIMPE MOTO KANDA NA NZAMBE\n\nBienvenue à l’Église Grâce Divine – Direction Générale !\nLa grande famille de l’Église Grâce Divine – Direction Générale, dirigée par L’Apôtre Augustin Mwimpe Moto Kanda na Nzambe, vous ouvre grandement ses portes.\nNous avons la joie de vous inviter à vivre avec nous des moments intenses de prière, d"
+ },
+ {
   "id": "utN3INmMsQg",
   "titre": "ACCUEIL TRIOMPHAL DE L'APÔTRE AUGUSTIN MWIMPE  EN ZAMBIE PAR LE BISHOP JOHN GENERAL",
   "date": "2026-12-27",
@@ -11,18 +29,6 @@ window.EGRADI_VIDEOS = [
   "titre": "YEPOWA LIVE CULTE ZAMBIE AVEC APOTRE AUGUSTIN MWIMPE",
   "date": "2026-12-27",
   "description": "YEPOWA LIVE CULTE ZAMBIE AVEC APOTRE AUGUSTIN MWIMPE\n#APOTRE AUGUSTIN MWIMPE\n#EGRADI KINSHASA"
- },
- {
-  "id": "TnVJXKK4bvk",
-  "titre": "BIENVENU DANS NOTRE CULTE DOMINICAL, Le 27.12.2026 AVEC: l'HOMME DE DIEU APOTRE AUGUSTIN MWIMPE.",
-  "date": "2026-12-27",
-  "description": "WELCOME TO DIVINE GRACE CHURCH – HEADQUARTERS\nLED BY APOSTLE AUGUSTIN MWIMPE MOTO KANDA NA NZAMBE\n\nBienvenue à l’Église Grâce Divine – Direction Générale !\nLa grande famille de l’Église Grâce Divine – Direction Générale, dirigée par L’Apôtre Augustin Mwimpe Moto Kanda na Nzambe, vous ouvre grandement ses portes.\nNous avons la joie de vous inviter à vivre avec nous des moments intenses de prière, d"
- },
- {
-  "id": "MPOObya53Zw",
-  "titre": "BIENVENU DANS NOTRE CULTE DOMINICAL, Le 27.12.2026 AVEC: l'HOMME DE DIEU APOTRE AUGUSTIN MWIMPE.",
-  "date": "2026-12-27",
-  "description": "WELCOME TO DIVINE GRACE CHURCH – HEADQUARTERS\nLED BY APOSTLE AUGUSTIN MWIMPE MOTO KANDA NA NZAMBE\n\nBienvenue à l’Église Grâce Divine – Direction Générale !\nLa grande famille de l’Église Grâce Divine – Direction Générale, dirigée par L’Apôtre Augustin Mwimpe Moto Kanda na Nzambe, vous ouvre grandement ses portes.\nNous avons la joie de vous inviter à vivre avec nous des moments intenses de prière, d"
  },
  {
   "id": "Tw7xd6MKiA0",
@@ -87,8 +93,8 @@ window.EGRADI_VIDEOS = [
  {
   "id": "rDT4ajY0-dE",
   "titre": "BIENVENUE À NOTRE CULTE  DOMINICAL, Le 06.12.2026 AVEC: L'HOMME DIEU APOTRE  AUGUSTIN MWIMPE.",
-  "date": "2026-12-07",
-  "description": "WELCOME TO DIVINE GRACE CHURCH – HEADQUARTERS\nLED BY APOSTLE AUGUSTIN MWIMPE MOTO KANDA NA NZAMBE\n\nBienvenue à l’Église Grâce Divine – Direction Générale !\nLa grande famille de l’Église Grâce Divine – Direction Générale, dirigée par L’Apôtre Augustin Mwimpe Moto Kanda na Nzambe, vous ouvre grandement ses portes.\nNous avons la joie de vous inviter à vivre avec nous des moments intenses de prière, d"
+  "date": "2026-12-06",
+  "description": ""
  },
  {
   "id": "goXSUovuNFE",
