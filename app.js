@@ -159,8 +159,51 @@
   $("#bienvenue-accueil").textContent = C.bienvenue;
   $("#annee").textContent = new Date().getFullYear();
 
+  // ---------- Semaine spéciale (config.js → semaineSpeciale) ----------
+  // Les séances qui ne sont pas encore terminées, dans l'ordre. Vide = semaine finie : tout disparaît.
+  function seancesSpeciales() {
+    const S = C.semaineSpeciale;
+    if (!S) return [];
+    const k = new Date(Date.now() + 3600000), liste = []; // heure de Kinshasa
+    for (let t = Date.parse(S.debut + "T00:00:00Z"); t <= Date.parse(S.fin + "T00:00:00Z"); t += 86400000) {
+      for (const s of S.seances) {
+        const h = lireHeure(s.horaire), debut = new Date(t + h.h * 3600000 + h.m * 60000);
+        if (k - debut < dureeCulte(s.horaire)) liste.push({ p: { jour: JOURS[debut.getUTCDay()], titre: s.nom, heure: s.horaire }, debut, ecart: debut - k });
+      }
+    }
+    return liste.sort((a, b) => a.debut - b.debut);
+  }
+  function annoncesSpeciales() {
+    return seancesSpeciales().length ? C.semaineSpeciale.annonces || [] : [];
+  }
+  function afficherSpecial() {
+    const S = C.semaineSpeciale, reste = seancesSpeciales(), accueil = $("#special-accueil"), page = $("#special-programme");
+    accueil.hidden = page.hidden = !reste.length;
+    if (!reste.length) return;
+    const horaires = `<span class="special-heures">${S.seances.map((s) => `<span><strong>${esc(s.horaire)}</strong>${esc(s.nom)}</span>`).join("")}</span>`;
+    const textes = `<span class="special-dates">${esc(S.dates)}</span><strong class="special-nom">${esc(S.nom)}</strong>${horaires}`;
+    const image = `<img src="${esc(S.affiche)}" alt="Affiche : ${esc(S.nom)}. ${esc(S.dates)}." width="1080" height="1250">`;
+    if (accueil.childElementCount) return; // déjà dessiné : seul l'affichage dépend de l'heure
+    accueil.innerHTML = `${image}<span class="special-corps">${textes}</span>`;
+    const videos = VIDEOS.filter((v) => v.titre.toLowerCase().includes(S.mot) && v.date >= S.debut);
+    page.innerHTML = `<button type="button" class="special-affiche" aria-label="Agrandir l'affiche">${image}</button>
+      <div class="special-corps">${textes}<p>${esc(S.texte)}</p>
+        <div class="actions"><a class="bouton principal" href="#direct"><span class="point"></span> ${tr("flash_bouton")}</a>
+        ${videos.length ? `<button type="button" class="bouton" id="special-revoir">${tr("revoir_dernier")}</button>` : ""}</div></div>`;
+    page.querySelector("#special-revoir")?.addEventListener("click", () => ouvrirVideo(videos[0]));
+    page.querySelector(".special-affiche").addEventListener("click", () => {
+      const d = document.createElement("dialog");
+      d.className = "visionneuse visionneuse-affiche";
+      d.innerHTML = `${image}<button type="button" class="visionneuse-fermer" aria-label="Fermer">✕</button>`;
+      d.addEventListener("click", () => d.close());
+      d.addEventListener("close", () => d.remove());
+      document.body.append(d);
+      d.showModal();
+    });
+  }
+
   // Bandeau INFOS : le texte est doublé pour défiler sans coupure.
-  const annonces = C.annonces || [];
+  const annonces = [...annoncesSpeciales(), ...(C.annonces || [])];
   if (annonces.length) {
     const html = annonces.map((a) => `<span>${esc(a)}</span>`).join("");
     $("#bandeau-texte").innerHTML = html + html;
@@ -490,6 +533,8 @@
       if (h && maintenant - debut > dureeCulte(p.heure)) debut = new Date(debut.getTime() + 7 * 24 * UNE_HEURE);
       if (!meilleur || debut < meilleur.debut) meilleur = { p, debut, heureConnue: !!h };
     }
+    const special = seancesSpeciales()[0];
+    if (special && (!meilleur || special.debut < meilleur.debut)) meilleur = { ...special, heureConnue: true };
     return meilleur;
   }
   function afficherProchain() {
@@ -528,6 +573,7 @@
         return { p, debut, ecart: debut - maintenant };
       })
       .filter((c) => c.ecart > -dureeCulte(c.p.heure)) // terminé à l'heure de fin
+      .concat(seancesSpeciales().filter((s) => s.debut.toISOString().slice(0, 10) === maintenant.toISOString().slice(0, 10)))
       .sort((a, b) => a.debut - b.debut);
   }
   // Le direct passe aussi sur la page Facebook de l'Apôtre : on ne peut pas savoir s'il y est en ce moment,
@@ -903,6 +949,8 @@
   }
 
   // ---------- Programme ----------
+  afficherSpecial();
+  setInterval(afficherSpecial, 60000);
   const rang = (p) => (JOURS.indexOf(p.jour) - JOURS.indexOf(aujourdhui) + 7) % 7; // 0 = aujourd'hui
   $("#liste-programmes").innerHTML = C.programmes.slice().sort((a, b) => rang(a) - rang(b))
     .map((p) => {
@@ -939,7 +987,7 @@
   window.addEventListener("hashchange", afficher);
   afficher();
 
-  window.EGRADI_APP = { toast, esc, ouvrirVideo, lireHeure, dureeCulte, JOURS, partager, definirFlashManuel };
+  window.EGRADI_APP = { toast, esc, ouvrirVideo, lireHeure, dureeCulte, JOURS, partager, definirFlashManuel, annoncesSpeciales };
 
   // ---------- Bouton Retour (téléphone) : ferme la fenêtre ouverte au lieu de quitter la page ----------
   // À l'ouverture d'une fenêtre (vidéo, photo, guide…), on ajoute une étape dans l'historique ;

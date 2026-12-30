@@ -114,6 +114,9 @@
 
       <div id="prochain" class="prochain"></div>
 
+      <!-- Semaine spéciale (config.js → semaineSpeciale) : masquée automatiquement après la dernière séance -->
+      <a id="special-accueil" class="special special-accueil" href="#programmes" hidden></a>
+
       <!-- Accès rapides : prière, témoignage, offrandes, agenda -->
       <div class="tuiles">
         <a href="#priere" class="tuile"><span class="tuile-icone">🙏</span><span data-i18n="tuile_priere">Demande de prière</span></a>
@@ -270,6 +273,7 @@
     <!-- PROGRAMMES -->
     <section id="programmes" class="vue">
       <h2 class="titre-page" data-i18n="programme_titre">Programme de la semaine</h2>
+      <div id="special-programme" class="special" hidden></div>
       <ol id="liste-programmes" class="programmes"></ol>
       <p class="note" data-i18n="heures_note">Heures de Kinshasa (UTC+1).</p>
       <div id="bloc-receptions" hidden>
@@ -286,7 +290,7 @@
     <section id="eglise" class="vue">
       <h2 class="titre-page" data-i18n="eglise_titre">L'Église Grâce Divine</h2>
       <div class="bloc bloc-eglise">
-        <img class="logo-eglise" src="photos/logo-eglise.jpg" alt="Logo de l'Église Grâce Divine (EGRADI)" width="435" height="480" loading="lazy">
+        <img class="logo-eglise" src="photos/logo-eglise.webp" alt="Logo de l'Église Grâce Divine (EGRADI)" width="435" height="480" loading="lazy">
         <p id="description"></p>
         <p id="bienvenue"></p>
         <p><strong data-i18n="dirigee_par">Dirigée par :</strong> <span id="dirigeant"></span>, <span data-i18n="representant">représentant légal de l'Église Grâce Divine</span></p>
@@ -378,7 +382,7 @@
     </nav>
     <div class="pied-logos">
       <picture><source srcset="logo-complet.webp" type="image/webp"><img src="logo-complet.png" alt="EGRADI TV" width="60" height="70"></picture>
-      <img class="pied-eglise" src="photos/logo-eglise.jpg" alt="Église Grâce Divine (EGRADI)" width="64" height="70" loading="lazy">
+      <img class="pied-eglise" src="photos/logo-eglise.webp" alt="Église Grâce Divine (EGRADI)" width="64" height="70" loading="lazy">
     </div>
     <p><strong>EGRADI TV</strong> — Église Grâce Divine, Direction Générale<br>Kinshasa, République Démocratique du Congo</p>
     <p class="copyright">© <span id="annee"></span> EGRADI TV. <span data-i18n="droits">Tous droits réservés.</span></p>

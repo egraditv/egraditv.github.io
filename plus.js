@@ -670,7 +670,7 @@
       A.definirFlashManuel(direct ? lireLigneDirect(direct) : null);
       const annonces = lignes.filter((a) => !/^direct\b/i.test(a));
       if (!annonces.length) return;
-      const html = annonces.map((a) => `<span>${esc(a)}</span>`).join("");
+      const html = [...A.annoncesSpeciales(), ...annonces].map((a) => `<span>${esc(a)}</span>`).join("");
       if (html === dernierBandeau) return; // inchangé : on ne relance pas le défilement
       dernierBandeau = html;
       $("#bandeau-texte").innerHTML = html + html;

@@ -1019,3 +1019,23 @@ html.anime .titre-ligne.vu .titre-section::before, html.anime .vu > .titre-secti
 
 /* Logos allégés (WebP avec PNG de secours) : le cadre <picture> ne change pas la mise en page */
 picture { display: contents; }
+
+/* Semaine spéciale (accueil et page Programme) */
+.special { display: grid; grid-template-columns: 150px 1fr; gap: 18px; align-items: center; margin: 18px 0; padding: 16px; border-radius: var(--rayon); background: linear-gradient(135deg, #4a12a0, #1d0763); color: #fff; text-decoration: none; }
+.special img { display: block; width: 100%; height: auto; border-radius: 10px; }
+.special-affiche { padding: 0; border: 0; background: none; cursor: zoom-in; }
+.special-corps { display: grid; gap: 8px; min-width: 0; }
+.special-corps p { margin: 0; font-size: 14px; line-height: 1.5; color: #e4dcff; }
+.special-dates { font-size: 14px; font-weight: 700; color: #ffee3a; }
+.special-nom { font-size: 20px; line-height: 1.25; }
+.special-heures { display: grid; gap: 6px; font-size: 14px; line-height: 1.35; }
+.special-heures strong { display: block; font-size: 16px; color: #ffee3a; }
+.special .actions { margin-top: 4px; }
+.special .bouton:not(.principal) { color: #fff; border-color: rgba(255, 255, 255, .4); background: rgba(255, 255, 255, .12); }
+#special-programme { grid-template-columns: minmax(150px, 260px) 1fr; }
+.visionneuse-affiche img { width: auto; max-width: 100%; max-height: 86vh; margin: auto; }
+@media (max-width: 560px) {
+  .special-accueil { grid-template-columns: 112px 1fr; gap: 14px; padding: 12px; align-items: start; }
+  .special-nom { font-size: 17px; }
+  #special-programme { grid-template-columns: 1fr; }
+}

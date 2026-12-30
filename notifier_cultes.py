@@ -151,6 +151,41 @@ def lire_programmes():
     return [dict(zip(("jour", "titre", "heure"), m)) for m in motif.findall(bloc.group(1) if bloc else "")]
 
 
+def lire_seances_speciales():
+    """Séances de la semaine spéciale (config.js → semaineSpeciale) : liste de (début, nom)."""
+    texte = pathlib.Path(__file__).with_name("config.js").read_text(encoding="utf-8")
+    bloc = re.search(r"semaineSpeciale:\s*\{(.*?)\n  \},", texte, re.S)
+    if not bloc:
+        return []
+    dates = [re.search(cle + r':\s*"(\d{4}-\d{2}-\d{2})"', bloc[1]) for cle in ("debut", "fin")]
+    if not all(dates):
+        return []
+    jour, fin = (dt.date.fromisoformat(d[1]) for d in dates)
+    seances = re.findall(r'nom:\s*"([^"]+)",\s*horaire:\s*"(\d{1,2})h(\d{2})', bloc[1])
+    liste = []
+    while jour <= fin:
+        liste += [(dt.datetime(jour.year, jour.month, jour.day, int(h), int(m), tzinfo=KINSHASA), nom) for nom, h, m in seances]
+        jour += dt.timedelta(days=1)
+    return liste
+
+
+def programmer_seances_speciales(maintenant):
+    """Un seul rappel par séance, 15 minutes avant. On programme 26 h à l'avance, car le robot passe à 5 h et la prière
+    est à 6 h ; la clé unique évite les doublons. Les abonnés qui ont décoché tous les rappels ne reçoivent rien."""
+    filtres = [{"field": "tag", "key": "rappels", "relation": "not_exists"}, {"operator": "OR"},
+               {"field": "tag", "key": "rappels", "relation": "!=", "value": "aucun"}]
+    erreurs = 0
+    for debut, nom in lire_seances_speciales():
+        quand = debut - dt.timedelta(minutes=15)
+        if not maintenant + dt.timedelta(minutes=2) < quand <= maintenant + dt.timedelta(hours=26):
+            continue
+        if not envoyer(f"🔥 Dans 15 minutes : {nom}",
+                       f"1H de prière commence à {debut:%Hh%M} (heure de Kinshasa). Touchez pour prier en direct sur EGRADI TV.",
+                       SITE + "#direct", quand, f"special-{debut:%Y-%m-%d-%H%M}", filtres):
+            erreurs += 1
+    return erreurs
+
+
 def lire_ligne_direct(texte):
     """Même lecture que plus.js : DIRECT <lien> <titre> [JJ/MM/AAAA] [jusqu'à 21h00]."""
     reste = re.sub(r"^direct\s*:?\s*", "", texte, flags=re.I)
@@ -227,14 +262,14 @@ def main():
         return 0 if envoyer(titre, message, SITE + "#accueil") else 1
 
     maintenant = dt.datetime.now(KINSHASA)
+    erreurs = programmer_seances_speciales(maintenant)
     jour = JOURS[maintenant.weekday()]
     cultes = [p for p in lire_programmes() if p["jour"] == jour]
     if not cultes:
         print(f"{jour} : pas de culte au programme.")
-        return 0
+        return 1 if erreurs and not CLE_REFUSEE else 0
 
     codes, tous = codes_rappels(lire_programmes())
-    erreurs = 0
     for p in cultes:
         h = re.match(r"(\d{1,2})\s*[h:]\s*(\d{2})?", p["heure"])
         if not h:

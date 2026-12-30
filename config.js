@@ -96,7 +96,7 @@ window.EGRADI = {
     "https://yt3.googleusercontent.com/fWORXldxsl-yotVHv6LwRdl2YgihAmwFyjg_qAyF44RmsobizjDsrfXTLiLI4ZiEOwgzIAIKOsM=s900-c-k-c0x00ffffff-no-rj",
   // Photo de présentation de l'accueil (bannière de la chaîne YouTube, affichée en entier).
   // Pour la changer : déposez la nouvelle image dans photos/ (format très large, environ 6 × plus large que haute).
-  banniere: { grande: "photos/banniere-apotre-1600.jpg", petite: "photos/banniere-apotre-900.jpg" },
+  banniere: { grande: "photos/banniere-apotre-1600.webp", petite: "photos/banniere-apotre-900.webp" },
 
   reseaux: [
     { nom: "YouTube — Apôtre Augustin Mwimpe Officiel (60 k)", url: "https://www.youtube.com/@Ap%C3%B4treAugustinMwimpeOfficiel" },
@@ -197,13 +197,35 @@ window.EGRADI = {
   galerie: {
     photos: [
       // Équipe de presse EGRADI TV (Réveillon 2026) : la photo avec l'Apôtre en premier
-      { src: "photos/presse-1-apotre-petite.jpg", grande: "photos/presse-1-apotre.jpg", legende: "L'Apôtre Augustin Mwimpe avec l'équipe de presse EGRADI TV · Réveillon 2026" },
-      { src: "photos/presse-2-equipe-petite.jpg", grande: "photos/presse-2-equipe.jpg", legende: "Équipe de presse EGRADI TV · Réveillon 2026" },
-      { src: "photos/presse-3-trio-petite.jpg", grande: "photos/presse-3-trio.jpg", legende: "Équipe de presse EGRADI TV · Réveillon 2026" },
-      { src: "photos/presse-4-noir-blanc-petite.jpg", grande: "photos/presse-4-noir-blanc.jpg", legende: "Équipe de presse EGRADI TV · Réveillon 2026" },
-      { src: "photos/presse-5-dos-petite.jpg", grande: "photos/presse-5-dos.jpg", legende: "Équipe de presse EGRADI TV · Réveillon 2026" },
+      { src: "photos/presse-1-apotre-petite.webp", grande: "photos/presse-1-apotre.webp", legende: "L'Apôtre Augustin Mwimpe avec l'équipe de presse EGRADI TV · Réveillon 2026" },
+      { src: "photos/presse-2-equipe-petite.webp", grande: "photos/presse-2-equipe.webp", legende: "Équipe de presse EGRADI TV · Réveillon 2026" },
+      { src: "photos/presse-3-trio-petite.webp", grande: "photos/presse-3-trio.webp", legende: "Équipe de presse EGRADI TV · Réveillon 2026" },
+      { src: "photos/presse-4-noir-blanc-petite.webp", grande: "photos/presse-4-noir-blanc.webp", legende: "Équipe de presse EGRADI TV · Réveillon 2026" },
+      { src: "photos/presse-5-dos-petite.webp", grande: "photos/presse-5-dos.webp", legende: "Équipe de presse EGRADI TV · Réveillon 2026" },
     ],
     imagesDesCultes: 12,
+  },
+
+  // Semaine spéciale (texte de l'église, 30/12/2026). Elle apparaît sur l'accueil, la page Programme, le bandeau défilant
+  // et le compte à rebours, puis disparaît toute seule après la dernière prière du jour « fin ».
+  // Pour la prochaine : changez les dates, les textes et l'affiche. Mettre null pour ne rien afficher.
+  semaineSpeciale: {
+    debut: "2026-12-28",
+    fin: "2027-01-02",
+    nom: "1H de prière — Une semaine de prière",
+    dates: "Chaque jour jusqu'au samedi 2 janvier",
+    texte: "L'Apôtre Augustin Mwimpe « Moto Kanda na Nzambe » vous invite à une intense semaine de prière à l'Église Grâce Divine. En direct sur EGRADI TV, YouTube et Facebook (Apôtre Augustin Mwimpe Officiel). Plus d'infos : +243 997 751 720.",
+    affiche: "photos/semaine-priere.jpg",
+    mot: "semaine de pri", // retrouve les vidéos de cette semaine
+    seances: [
+      { nom: "Prière de minuit — combat et percée", horaire: "00h00 – 01h00" },
+      { nom: "Prière matinale", horaire: "06h00 – 07h00" },
+    ],
+    annonces: [
+      "🔥 UNE SEMAINE DE PRIÈRE À L'ÉGLISE GRÂCE DIVINE : l'Apôtre Augustin Mwimpe « Moto Kanda na Nzambe » vous invite chaque jour jusqu'au samedi 2 janvier",
+      "⏰ De 00h00 à 01h00 : prière de minuit, combat et percée · De 06h00 à 07h00 : prière matinale",
+      "📡 En direct sur EGRADI TV, YouTube et Facebook (Apôtre Augustin Mwimpe Officiel) · Plus d'infos : +243 997 751 720",
+    ],
   },
 
   // Programme de la semaine (d'après les directs publiés sur YouTube).
