@@ -2,8 +2,14 @@
 window.EGRADI_VIDEOS = [
  {
   "id": "RkKqNhbwm_0",
-  "titre": "UNE  SEMAINE DE PRIÈRE À L’ÉGLISE GRÂCE DIVINE ( JOUR - 3 )",
-  "date": "2026-12-29",
+  "titre": "UNE  SEMAINE DE PRIÈRE À L’ÉGLISE GRÂCE DIVINE ( 3eme JOUR )",
+  "date": "2026-12-30",
+  "description": "WELCOME TO DIVINE GRACE CHURCH – HEADQUARTERS\nLED BY APOSTLE AUGUSTIN MWIMPE MOTO KANDA NA NZAMBE\n\nBienvenue à l’Église Grâce Divine – Direction Générale !\nLa grande famille de l’Église Grâce Divine – Direction Générale, dirigée par L’Apôtre Augustin Mwimpe Moto Kanda na Nzambe, vous ouvre grandement ses portes.\nNous avons la joie de vous inviter à vivre avec nous des moments intenses de prière, d"
+ },
+ {
+  "id": "J3IF-NDBLag",
+  "titre": "UNE  SEMAINE DE PRIÈRE À L’ÉGLISE GRÂCE DIVINE ( 3eme JOUR )",
+  "date": "2026-12-30",
   "description": "WELCOME TO DIVINE GRACE CHURCH – HEADQUARTERS\nLED BY APOSTLE AUGUSTIN MWIMPE MOTO KANDA NA NZAMBE\n\nBienvenue à l’Église Grâce Divine – Direction Générale !\nLa grande famille de l’Église Grâce Divine – Direction Générale, dirigée par L’Apôtre Augustin Mwimpe Moto Kanda na Nzambe, vous ouvre grandement ses portes.\nNous avons la joie de vous inviter à vivre avec nous des moments intenses de prière, d"
  },
  {
@@ -87,19 +93,19 @@ window.EGRADI_VIDEOS = [
  {
   "id": "3wMOw2gOh74",
   "titre": "BIC SUNDAY SERVICE, LUSAKA ZAMBIA Le 20.12.2026 AVEC: l'HOMME DE DIEU APOTRE AUGUSTIN MWIMPE.",
-  "date": "2026-12-21",
-  "description": "WELCOME TO DIVINE GRACE CHURCH – HEADQUARTERS\nLED BY APOSTLE AUGUSTIN MWIMPE MOTO KANDA NA NZAMBE\n\nBienvenue à l’Église Grâce Divine – Direction Générale !\nLa grande famille de l’Église Grâce Divine – Direction Générale, dirigée par L’Apôtre Augustin Mwimpe Moto Kanda na Nzambe, vous ouvre grandement ses portes.\nNous avons la joie de vous inviter à vivre avec nous des moments intenses de prière, d"
+  "date": "2026-12-20",
+  "description": ""
  },
  {
   "id": "aGOpzU0RhUI",
   "titre": "« Kasumbalesa bénie par l'Apôtre AUGUSTIN MWIMPE»",
-  "date": "2026-12-15",
+  "date": "2026-12-16",
   "description": ""
  },
  {
   "id": "TfwJJ4Tuw0M",
   "titre": "« Kasumbalesa bénie par l'Apôtre AUGUSTIN MWIMPE»",
-  "date": "2026-12-15",
+  "date": "2026-12-16",
   "description": ""
  },
  {
