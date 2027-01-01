@@ -1,13 +1,25 @@
 // Généré par actualiser_videos.py — ne pas modifier à la main.
 window.EGRADI_VIDEOS = [
  {
-  "id": "e5S4AZA2xY8",
-  "titre": "UNE  SEMAINE DE PRIÈRE À L’ÉGLISE GRÂCE DIVINE ( 4eme JOUR )",
+  "id": "hdSjyXC_KnE",
+  "titre": "LA NUIT DE LA TRAVERSEE (JEUDI 31.12.2026) AVEC: l'HOMME DE DIEU APOTRE AUGUSTIN MWIMPE.",
+  "date": "2026-12-31",
+  "description": "WELCOME TO DIVINE GRACE CHURCH – HEADQUARTERS\nLED BY APOSTLE AUGUSTIN MWIMPE MOTO KANDA NA NZAMBE\n\nBienvenue à l’Église Grâce Divine – Direction Générale !\nLa grande famille de l’Église Grâce Divine – Direction Générale, dirigée par L’Apôtre Augustin Mwimpe Moto Kanda na Nzambe, vous ouvre grandement ses portes.\nNous avons la joie de vous inviter à vivre avec nous des moments intenses de prière, d"
+ },
+ {
+  "id": "E5hen-_A_WY",
+  "titre": "LA NUIT DE LA TRAVERSEE (JEUDI 31.12.2026) AVEC: l'HOMME DE DIEU APOTRE AUGUSTIN MWIMPE.",
   "date": "2026-12-31",
   "description": "WELCOME TO DIVINE GRACE CHURCH – HEADQUARTERS\nLED BY APOSTLE AUGUSTIN MWIMPE MOTO KANDA NA NZAMBE\n\nBienvenue à l’Église Grâce Divine – Direction Générale !\nLa grande famille de l’Église Grâce Divine – Direction Générale, dirigée par L’Apôtre Augustin Mwimpe Moto Kanda na Nzambe, vous ouvre grandement ses portes.\nNous avons la joie de vous inviter à vivre avec nous des moments intenses de prière, d"
  },
  {
   "id": "CB-k-A9I8uQ",
+  "titre": "UNE  SEMAINE DE PRIÈRE À L’ÉGLISE GRÂCE DIVINE ( 4eme JOUR )",
+  "date": "2026-12-31",
+  "description": "WELCOME TO DIVINE GRACE CHURCH – HEADQUARTERS\nLED BY APOSTLE AUGUSTIN MWIMPE MOTO KANDA NA NZAMBE\n\nBienvenue à l’Église Grâce Divine – Direction Générale !\nLa grande famille de l’Église Grâce Divine – Direction Générale, dirigée par L’Apôtre Augustin Mwimpe Moto Kanda na Nzambe, vous ouvre grandement ses portes.\nNous avons la joie de vous inviter à vivre avec nous des moments intenses de prière, d"
+ },
+ {
+  "id": "e5S4AZA2xY8",
   "titre": "UNE  SEMAINE DE PRIÈRE À L’ÉGLISE GRÂCE DIVINE ( 4eme JOUR )",
   "date": "2026-12-31",
   "description": "WELCOME TO DIVINE GRACE CHURCH – HEADQUARTERS\nLED BY APOSTLE AUGUSTIN MWIMPE MOTO KANDA NA NZAMBE\n\nBienvenue à l’Église Grâce Divine – Direction Générale !\nLa grande famille de l’Église Grâce Divine – Direction Générale, dirigée par L’Apôtre Augustin Mwimpe Moto Kanda na Nzambe, vous ouvre grandement ses portes.\nNous avons la joie de vous inviter à vivre avec nous des moments intenses de prière, d"
@@ -81,14 +93,14 @@ window.EGRADI_VIDEOS = [
  {
   "id": "HJyAI4a3GTI",
   "titre": "VENDREDI PROPHETIQUE 25.12.2026 AVEC: l'HOMME DE DIEU APOTRE AUGUSTIN MWIMPE.",
-  "date": "2026-12-26",
-  "description": "WELCOME TO DIVINE GRACE CHURCH – HEADQUARTERS\nLED BY APOSTLE AUGUSTIN MWIMPE MOTO KANDA NA NZAMBE\n\nBienvenue à l’Église Grâce Divine – Direction Générale !\nLa grande famille de l’Église Grâce Divine – Direction Générale, dirigée par L’Apôtre Augustin Mwimpe Moto Kanda na Nzambe, vous ouvre grandement ses portes.\nNous avons la joie de vous inviter à vivre avec nous des moments intenses de prière, d"
+  "date": "2026-12-25",
+  "description": ""
  },
  {
   "id": "RsSAhx2tA_M",
   "titre": "ECOLE DE GUERISON (JEUDI MIRACLE) 24.12.2026 AVEC: l'HOMME DE DIEU APOTRE AUGUSTIN MWIMPE.",
-  "date": "2026-12-25",
-  "description": "WELCOME TO DIVINE GRACE CHURCH – HEADQUARTERS\nLED BY APOSTLE AUGUSTIN MWIMPE MOTO KANDA NA NZAMBE\n\nBienvenue à l’Église Grâce Divine – Direction Générale !\nLa grande famille de l’Église Grâce Divine – Direction Générale, dirigée par L’Apôtre Augustin Mwimpe Moto Kanda na Nzambe, vous ouvre grandement ses portes.\nNous avons la joie de vous inviter à vivre avec nous des moments intenses de prière, d"
+  "date": "2026-12-24",
+  "description": ""
  },
  {
   "id": "NTcieJ_8wjs",
@@ -111,13 +123,13 @@ window.EGRADI_VIDEOS = [
  {
   "id": "aGOpzU0RhUI",
   "titre": "« Kasumbalesa bénie par l'Apôtre AUGUSTIN MWIMPE»",
-  "date": "2026-12-17",
+  "date": "2026-12-18",
   "description": ""
  },
  {
   "id": "TfwJJ4Tuw0M",
   "titre": "« Kasumbalesa bénie par l'Apôtre AUGUSTIN MWIMPE»",
-  "date": "2026-12-17",
+  "date": "2026-12-18",
   "description": ""
  },
  {
