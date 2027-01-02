@@ -1,6 +1,24 @@
 // Généré par actualiser_videos.py — ne pas modifier à la main.
 window.EGRADI_VIDEOS = [
  {
+  "id": "p2sZY1WknVs",
+  "titre": "UNE SEMAINE DE PRIÈRE À L’ÉGLISE GRÂCE DIVINE (JOUR - 6)AVEC :l'HOMME DE DIEU APOTRE AUGUSTIN MWIMPE",
+  "date": "2027-01-02",
+  "description": "WELCOME TO DIVINE GRACE CHURCH – HEADQUARTERS\nLED BY APOSTLE AUGUSTIN MWIMPE MOTO KANDA NA NZAMBE\n\nBienvenue à l’Église Grâce Divine – Direction Générale !\nLa grande famille de l’Église Grâce Divine – Direction Générale, dirigée par L’Apôtre Augustin Mwimpe Moto Kanda na Nzambe, vous ouvre grandement ses portes.\nNous avons la joie de vous inviter à vivre avec nous des moments intenses de prière, d"
+ },
+ {
+  "id": "mF9VIc5bcGs",
+  "titre": "SPECIALE CLOTURE DE PRIÈRE À L’ÉGLISE GRÂCE DIVINE AVEC :l'HOMME DE DIEU APOTRE AUGUSTIN MWIMPE",
+  "date": "2027-01-02",
+  "description": "WELCOME TO DIVINE GRACE CHURCH – HEADQUARTERS\nLED BY APOSTLE AUGUSTIN MWIMPE MOTO KANDA NA NZAMBE\n\nBienvenue à l’Église Grâce Divine – Direction Générale !\nLa grande famille de l’Église Grâce Divine – Direction Générale, dirigée par L’Apôtre Augustin Mwimpe Moto Kanda na Nzambe, vous ouvre grandement ses portes.\nNous avons la joie de vous inviter à vivre avec nous des moments intenses de prière, d"
+ },
+ {
+  "id": "XK8osXi5VhA",
+  "titre": "SPECIALE CLOTURE DE PRIÈRE À L’ÉGLISE GRÂCE DIVINE AVEC :l'HOMME DE DIEU APOTRE AUGUSTIN MWIMPE",
+  "date": "2027-01-02",
+  "description": "WELCOME TO DIVINE GRACE CHURCH – HEADQUARTERS\nLED BY APOSTLE AUGUSTIN MWIMPE MOTO KANDA NA NZAMBE\n\nBienvenue à l’Église Grâce Divine – Direction Générale !\nLa grande famille de l’Église Grâce Divine – Direction Générale, dirigée par L’Apôtre Augustin Mwimpe Moto Kanda na Nzambe, vous ouvre grandement ses portes.\nNous avons la joie de vous inviter à vivre avec nous des moments intenses de prière, d"
+ },
+ {
   "id": "E5hen-_A_WY",
   "titre": "LA NUIT DE LA TRAVERSEE (JEUDI 31.12.2026) AVEC: l'HOMME DE DIEU APOTRE AUGUSTIN MWIMPE.",
   "date": "2027-01-01",
@@ -75,20 +93,20 @@ window.EGRADI_VIDEOS = [
  {
   "id": "utN3INmMsQg",
   "titre": "ACCUEIL TRIOMPHAL DE L'APÔTRE AUGUSTIN MWIMPE  EN ZAMBIE PAR LE BISHOP JOHN GENERAL",
-  "date": "2026-12-27",
-  "description": "🔥 ACCUEIL TRIOMPHAL DE L'APÔTRE AUGUSTIN MWIMPE « MOTO KANDA NA NZAMBE » EN ZAMBIE ! 🇨🇩🇿🇲\nRevivez en images les moments forts de l'arrivée de l'homme de Dieu, l'Apôtre Augustin Mwimpe « Moto Kanda na Nzambe », visionnaire de l'Église Grâce Divine, accueilli avec ferveur et honneur par le Bishop John General dès sa descente en Zambie.\nUne mission apostolique placée sous le signe du réveil spirituel"
+  "date": "2026-12-28",
+  "description": ""
  },
  {
   "id": "Rj_QPuJ1Kc8",
   "titre": "YEPOWA LIVE CULTE ZAMBIE AVEC APOTRE AUGUSTIN MWIMPE",
-  "date": "2026-12-27",
-  "description": "YEPOWA LIVE CULTE ZAMBIE AVEC APOTRE AUGUSTIN MWIMPE\n#APOTRE AUGUSTIN MWIMPE\n#EGRADI KINSHASA"
+  "date": "2026-12-28",
+  "description": ""
  },
  {
   "id": "Tw7xd6MKiA0",
   "titre": "BIENVENU DANS NOTRE CULTE DOMINICAL, Le 27.12.2026 AVEC: l'HOMME DE DIEU APOTRE AUGUSTIN MWIMPE.",
   "date": "2026-12-27",
-  "description": "WELCOME TO DIVINE GRACE CHURCH – HEADQUARTERS\nLED BY APOSTLE AUGUSTIN MWIMPE MOTO KANDA NA NZAMBE\n\nBienvenue à l’Église Grâce Divine – Direction Générale !\nLa grande famille de l’Église Grâce Divine – Direction Générale, dirigée par L’Apôtre Augustin Mwimpe Moto Kanda na Nzambe, vous ouvre grandement ses portes.\nNous avons la joie de vous inviter à vivre avec nous des moments intenses de prière, d"
+  "description": ""
  },
  {
   "id": "HJyAI4a3GTI",
@@ -123,13 +141,13 @@ window.EGRADI_VIDEOS = [
  {
   "id": "aGOpzU0RhUI",
   "titre": "« Kasumbalesa bénie par l'Apôtre AUGUSTIN MWIMPE»",
-  "date": "2026-12-18",
+  "date": "2026-12-19",
   "description": ""
  },
  {
   "id": "TfwJJ4Tuw0M",
   "titre": "« Kasumbalesa bénie par l'Apôtre AUGUSTIN MWIMPE»",
-  "date": "2026-12-18",
+  "date": "2026-12-19",
   "description": ""
  },
  {
